@@ -194,6 +194,8 @@ export function GuestConsole({
       open
       onOpenChange={(next) => !next && onClose()}
       title={t("console.title", { name, vmid })}
+      scroll={false}
+      bare
     >
       <div className="flex min-h-0 flex-1 flex-col">
         {kind === "vnc" && (
