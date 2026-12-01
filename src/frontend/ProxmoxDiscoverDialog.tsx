@@ -19,7 +19,7 @@ import {
 import type { PluginHostRecord } from "@termix-ssh/plugin-sdk/frontend";
 import type { ProxmoxGuest } from "./types";
 import { resolveProxmoxImportAuth } from "./proxmox-import-auth";
-import { guestKey, importedGuestKeys } from "./imported-guests";
+import { guestKey, importedGuestKeys, linkableHosts } from "./imported-guests";
 import { proxmoxErrorText } from "./error-codes";
 import { docsUrl } from "./docs";
 
@@ -67,6 +67,8 @@ export function ProxmoxDiscoverDialog({
   >(null);
   const [clusterName, setClusterName] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<number>>(new Set());
+  // Guests the user wants as a new host although an existing one matches.
+  const [unlinked, setUnlinked] = useState<Set<number>>(new Set());
   const [importing, setImporting] = useState(false);
 
   // When opened from the dropdown (no preselectedHostId), only show Proxmox-enabled hosts
@@ -109,6 +111,7 @@ export function ProxmoxDiscoverDialog({
     setDiscoveredJumpHosts(null);
     setClusterName(null);
     setSelected(new Set());
+    setUnlinked(new Set());
     streamCloseRef.current?.();
     streamCloseRef.current = null;
     setProgress(null);
@@ -178,6 +181,9 @@ export function ProxmoxDiscoverDialog({
       const selectedGuests = guests.filter((g) => selected.has(g.vmid));
 
       const toImport = selectedGuests.map((g) => ({
+        ...(links.has(g.vmid) && !unlinked.has(g.vmid)
+          ? { linkHostId: links.get(g.vmid)!.id }
+          : {}),
         name: g.name,
         // No IP discovered (e.g. QEMU without a running guest agent): import
         // with a placeholder so the host is created and the user can fill in
@@ -241,6 +247,9 @@ export function ProxmoxDiscoverDialog({
         result.success
           ? t("hosts.proxmoxResultImported", { count: result.success })
           : null,
+        result.linked
+          ? t("hosts.proxmoxResultLinked", { count: result.linked })
+          : null,
         result.failed
           ? t("hosts.proxmoxResultFailed", { count: result.failed })
           : null,
@@ -261,8 +270,12 @@ export function ProxmoxDiscoverDialog({
   }
 
   const importedKeys = effectiveHostId
-    ? importedGuestKeys(hosts, Number(effectiveHostId))
+    ? importedGuestKeys(hosts, Number(effectiveHostId), clusterName)
     : new Set<string>();
+  const links =
+    guests && effectiveHostId
+      ? linkableHosts(hosts, guests, Number(effectiveHostId), importedKeys)
+      : new Map<number, PluginHostRecord>();
 
   const nodeGroups = guests
     ? guests.reduce(
@@ -426,6 +439,42 @@ export function ProxmoxDiscoverDialog({
                         {importedKeys.has(guestKey(g)) && (
                           <span className="shrink-0 text-[10px] text-muted-foreground">
                             {t("hosts.proxmoxGuestImported")}
+                          </span>
+                        )}
+                        {links.has(g.vmid) && (
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            title={
+                              unlinked.has(g.vmid)
+                                ? t("hosts.proxmoxGuestLinkHint", {
+                                    name: links.get(g.vmid)!.name,
+                                  })
+                                : t("hosts.proxmoxGuestNewHostHint")
+                            }
+                            className="shrink-0 truncate max-w-40 text-[10px] text-accent-brand hover:underline"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setUnlinked((prev) => {
+                                const next = new Set(prev);
+                                if (next.has(g.vmid)) next.delete(g.vmid);
+                                else next.add(g.vmid);
+                                return next;
+                              });
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key !== "Enter" && event.key !== " ")
+                                return;
+                              event.preventDefault();
+                              event.stopPropagation();
+                              (event.currentTarget as HTMLElement).click();
+                            }}
+                          >
+                            {unlinked.has(g.vmid)
+                              ? t("hosts.proxmoxGuestNewHost")
+                              : t("hosts.proxmoxGuestLinks", {
+                                  name: links.get(g.vmid)!.name,
+                                })}
                           </span>
                         )}
                         <span className="text-muted-foreground text-[10px] shrink-0">

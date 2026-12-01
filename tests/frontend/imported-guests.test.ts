@@ -3,6 +3,7 @@ import type { PluginHostRecord } from "@termix-ssh/plugin-sdk/frontend";
 import {
   guestKey,
   importedGuestKeys,
+  linkableHosts,
 } from "../../src/frontend/imported-guests";
 
 function host(extra: Partial<PluginHostRecord>): PluginHostRecord {
@@ -80,5 +81,40 @@ describe("importedGuestKeys across a cluster", () => {
     });
     expect(importedGuestKeys([record], 4).size).toBe(0);
     expect([...importedGuestKeys([record], 4, "lab")]).toEqual(["qemu:200"]);
+  });
+});
+
+describe("linkableHosts (#24)", () => {
+  const guests = [
+    { vmid: 101, type: "qemu", name: "web", ip: "10.0.0.5" },
+    { vmid: 102, type: "lxc", name: "DB", ip: null },
+    { vmid: 103, type: "lxc", name: "done", ip: "10.0.0.9" },
+  ];
+
+  it("matches by address, then by name, and skips imported guests", () => {
+    const links = linkableHosts(
+      [
+        host({ id: "1", name: "pve", ip: "10.0.0.1" }),
+        host({ id: "2", name: "my web", ip: "10.0.0.5" }),
+        host({ id: "3", name: "db", ip: "10.0.0.20" }),
+        host({ id: "4", name: "done", ip: "10.0.0.9" }),
+      ],
+      guests,
+      1,
+      new Set(["lxc:103"]),
+    );
+    expect(links.get(101)?.id).toBe("2");
+    expect(links.get(102)?.id).toBe("3");
+    expect(links.has(103)).toBe(false);
+  });
+
+  it("never links a host that came from Proxmox", () => {
+    const links = linkableHosts(
+      [host({ id: "2", name: "web", ip: "10.0.0.5", tags: ["proxmox"] })],
+      guests,
+      1,
+      new Set(),
+    );
+    expect(links.size).toBe(0);
   });
 });

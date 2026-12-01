@@ -115,7 +115,14 @@
     "proxmoxFolderNameDesc": "On es guarden els convidats importats. Si està buit, s'utilitza el nom del clúster o el nom d'aquest host si no forma part d'un clúster.",
     "proxmoxFolderNamePlaceholder": "Nom del clúster",
     "proxmoxGroupByNode": "Carpeta per a cada node",
-    "proxmoxGroupByNodeDesc": "Col·loca cada convidat en una subcarpeta amb el nom del node on s'executa. Els convidats es mouen quan es migren."
+    "proxmoxGroupByNodeDesc": "Col·loca cada convidat en una subcarpeta amb el nom del node on s'executa. Els convidats es mouen quan es migren.",
+    "proxmoxGuestLinks": "Enllaços a {{name}}",
+    "proxmoxGuestNewHost": "Nou amfitrió",
+    "proxmoxGuestNewHostHint": "Utilitza l'amfitrió que ja tens. Fes clic per crear-ne un de nou.",
+    "proxmoxGuestLinkHint": "Fes clic per utilitzar {{name}} en lloc d'un nou amfitrió",
+    "proxmoxResultLinked_one": "{{count}} enllaçat",
+    "proxmoxResultLinked_many": "{{count}} enllaçats",
+    "proxmoxResultLinked_other": "{{count}} enllaçats"
   },
   "terminal": {
     "connected": "Connectat"

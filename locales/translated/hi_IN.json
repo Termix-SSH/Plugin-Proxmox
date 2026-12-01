@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "आयातित महमान यहाँ जाएंगे। खाली छोड़ने पर क्लस्टर का नाम, या यदि यह क्लस्टर में नहीं है तो इस होस्ट का नाम उपयोग किया जाएगा।",
     "proxmoxFolderNamePlaceholder": "क्लस्टर का नाम",
     "proxmoxGroupByNode": "प्रति नोड फ़ोल्डर",
-    "proxmoxGroupByNodeDesc": "प्रत्येक महमान को उस नोड के नाम पर रखे गए सबफ़ोल्डर में रखें। जब वे माइग्रेट होते हैं तो महमान भी स्थानांतरित हो जाते हैं।"
+    "proxmoxGroupByNodeDesc": "प्रत्येक महमान को उस नोड के नाम पर रखे गए सबफ़ोल्डर में रखें। जब वे माइग्रेट होते हैं तो महमान भी स्थानांतरित हो जाते हैं।",
+    "proxmoxGuestLinks": "{{name}} के लिंक",
+    "proxmoxGuestNewHost": "नया होस्ट",
+    "proxmoxGuestNewHostHint": "आपके मौजूदा होस्ट का उपयोग करता है। इसके बजाय नया होस्ट बनाने के लिए क्लिक करें।",
+    "proxmoxGuestLinkHint": "नए होस्ट के बजाय {{name}} का उपयोग करने के लिए क्लिक करें",
+    "proxmoxResultLinked_one": "{{count}} लिंक किया गया",
+    "proxmoxResultLinked_other": "{{count}} लिंक किए गए"
   },
   "terminal": {
     "connected": "कनेक्ट किया गया"

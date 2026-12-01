@@ -130,7 +130,17 @@
     "proxmoxFolderNameDesc": "المكان الذي تذهب إليه الضيوف المستوردة. إذا كان فارغاً، يتم استخدام اسم العنقود، أو اسم هذا المضيف إذا لم يكن جزءاً من عنقود.",
     "proxmoxFolderNamePlaceholder": "اسم العنقود",
     "proxmoxGroupByNode": "مجلد لكل عقدة",
-    "proxmoxGroupByNodeDesc": "ضع كل ضيف في مجلد فرعي يحمل اسم العقدة التي يعمل عليها. تتحرك الضيوف عند هجرتها."
+    "proxmoxGroupByNodeDesc": "ضع كل ضيف في مجلد فرعي يحمل اسم العقدة التي يعمل عليها. تتحرك الضيوف عند هجرتها.",
+    "proxmoxGuestLinks": "روابط إلى {{name}}",
+    "proxmoxGuestNewHost": "مضيف جديد",
+    "proxmoxGuestNewHostHint": "يستخدم المضيف الموجود لديك بالفعل. انقر لإنشاء مضيف جديد بدلاً من ذلك.",
+    "proxmoxGuestLinkHint": "انقر لاستخدام {{name}} بدلاً من مضيف جديد",
+    "proxmoxResultLinked_zero": "لا يوجد مرتبط",
+    "proxmoxResultLinked_one": "مرتبط واحد",
+    "proxmoxResultLinked_two": "مرتبطان",
+    "proxmoxResultLinked_few": "{{count}} مرتبطة",
+    "proxmoxResultLinked_many": "{{count}} مرتبطة",
+    "proxmoxResultLinked_other": "{{count}} مرتبطة"
   },
   "terminal": {
     "connected": "متصل"

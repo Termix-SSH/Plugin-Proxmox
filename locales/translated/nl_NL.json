@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Waar geïmporteerde gasten naartoe gaan. Als dit leeg is, wordt de clusternaam gebruikt, of de naam van deze host als deze niet in een cluster zit.",
     "proxmoxFolderNamePlaceholder": "Clusternaam",
     "proxmoxGroupByNode": "Map per node",
-    "proxmoxGroupByNodeDesc": "Zet elke gast in een submap met de naam van de node waarop deze draait. Gasten verplaatsen zich bij migratie."
+    "proxmoxGroupByNodeDesc": "Zet elke gast in een submap met de naam van de node waarop deze draait. Gasten verplaatsen zich bij migratie.",
+    "proxmoxGuestLinks": "Koppelingen naar {{name}}",
+    "proxmoxGuestNewHost": "Nieuwe host",
+    "proxmoxGuestNewHostHint": "Gebruikt de host die je al hebt. Klik om in plaats daarvan een nieuwe host te maken.",
+    "proxmoxGuestLinkHint": "Klik om {{name}} te gebruiken in plaats van een nieuwe host",
+    "proxmoxResultLinked_one": "{{count}} gekoppeld",
+    "proxmoxResultLinked_other": "{{count}} gekoppeld"
   },
   "terminal": {
     "connected": "Verbonden"

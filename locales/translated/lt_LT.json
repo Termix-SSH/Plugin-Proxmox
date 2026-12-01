@@ -120,7 +120,15 @@
     "proxmoxFolderNameDesc": "Kur patenka importuoti svečiai. Jei palikta tuščia, naudojamas klasterio pavadinimas arba šio kompiuterio pavadinimas, jei jis nėra klasterio dalis.",
     "proxmoxFolderNamePlaceholder": "Klasterio pavadinimas",
     "proxmoxGroupByNode": "Aplankas kiekvienam mazgui",
-    "proxmoxGroupByNodeDesc": "Kiekvieną svečią dėti į poaplankį, pavadintą pagal mazgą, kuriame jis veikia. Svečiai persikelia kartu su migracija."
+    "proxmoxGroupByNodeDesc": "Kiekvieną svečią dėti į poaplankį, pavadintą pagal mazgą, kuriame jis veikia. Svečiai persikelia kartu su migracija.",
+    "proxmoxGuestLinks": "Nuorodos į {{name}}",
+    "proxmoxGuestNewHost": "Naujas serveris",
+    "proxmoxGuestNewHostHint": "Naudamas jau turimą serverį. Spustelėkite, jei norite sukurti naują serverį.",
+    "proxmoxGuestLinkHint": "Spustelėkite, jei norite naudoti {{name}} vietoje naujo serverio",
+    "proxmoxResultLinked_one": "{{count}} susietas",
+    "proxmoxResultLinked_few": "{{count}} susieti",
+    "proxmoxResultLinked_many": "{{count}} susietų",
+    "proxmoxResultLinked_other": "{{count}} susietų"
   },
   "terminal": {
     "connected": "Prisijungta"

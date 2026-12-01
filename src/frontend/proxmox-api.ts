@@ -108,6 +108,8 @@ export function discoverProxmoxGuestsStream(
 
 export interface ProxmoxImportResult {
   success: number;
+  /** Existing hosts linked to a guest instead of a new host. */
+  linked?: number;
   failed: number;
   errors: string[];
 }

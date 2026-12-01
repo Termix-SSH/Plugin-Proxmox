@@ -120,7 +120,15 @@
     "proxmoxFolderNameDesc": "Куда импортируются гости. Если оставить пустым, будет использоваться имя кластера или имя этого хоста, если он не входит в кластер.",
     "proxmoxFolderNamePlaceholder": "Имя кластера",
     "proxmoxGroupByNode": "Папка для каждого узла",
-    "proxmoxGroupByNodeDesc": "Размещать каждого гостя в подпапке с именем узла, на котором он работает. Гости перемещаются при миграции."
+    "proxmoxGroupByNodeDesc": "Размещать каждого гостя в подпапке с именем узла, на котором он работает. Гости перемещаются при миграции.",
+    "proxmoxGuestLinks": "Ссылки на {{name}}",
+    "proxmoxGuestNewHost": "Новый хост",
+    "proxmoxGuestNewHostHint": "Используется ваш существующий хост. Нажмите, чтобы создать новый хост.",
+    "proxmoxGuestLinkHint": "Нажмите, чтобы использовать {{name}} вместо нового хоста",
+    "proxmoxResultLinked_one": "{{count}} связан",
+    "proxmoxResultLinked_few": "{{count}} связано",
+    "proxmoxResultLinked_many": "{{count}} связано",
+    "proxmoxResultLinked_other": "{{count}} связано"
   },
   "terminal": {
     "connected": "Подключено"

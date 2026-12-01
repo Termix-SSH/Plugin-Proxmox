@@ -1,7 +1,7 @@
 {
   "name": "@termix-plugin/proxmox",
   "private": true,
-  "version": "1.4.0",
+  "version": "1.4.1",
   "type": "module",
   "scripts": {
     "build": "termix-plugin build",
@@ -55,6 +55,6 @@
   },
   "overrides": {
     "glob@12": "^14.0.4",
-    "minimatch@10": "^11.0.5"
+    "minimatch@10": "^11.0.9"
   }
 }

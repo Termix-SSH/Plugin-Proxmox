@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Where imported guests go. Empty uses the cluster name, or this host's name when it is not in a cluster.",
     "proxmoxFolderNamePlaceholder": "Cluster name",
     "proxmoxGroupByNode": "Folder per node",
-    "proxmoxGroupByNodeDesc": "Put each guest in a subfolder named after the node it runs on. Guests move when they migrate."
+    "proxmoxGroupByNodeDesc": "Put each guest in a subfolder named after the node it runs on. Guests move when they migrate.",
+    "proxmoxGuestLinks": "Links to {{name}}",
+    "proxmoxGuestNewHost": "New host",
+    "proxmoxGuestNewHostHint": "Uses the host you already have. Click to make a new host instead.",
+    "proxmoxGuestLinkHint": "Click to use {{name}} instead of a new host",
+    "proxmoxResultLinked_one": "{{count}} linked",
+    "proxmoxResultLinked_other": "{{count}} linked"
   },
   "terminal": {
     "connected": "Connected"

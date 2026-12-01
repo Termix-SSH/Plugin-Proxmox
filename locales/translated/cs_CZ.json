@@ -120,7 +120,15 @@
     "proxmoxFolderNameDesc": "Kam se mají importované virtuální stroje umístit. Pokud je pole prázdné, použije se název clusteru, nebo název tohoto hostitele, pokud není součástí clusteru.",
     "proxmoxFolderNamePlaceholder": "Název clusteru",
     "proxmoxGroupByNode": "Složka pro každý uzel",
-    "proxmoxGroupByNodeDesc": "Umístí každý virtuální stroj do podsložky pojmenované podle uzlu, na kterém běží. Virtuální stroje se přesunou při migraci."
+    "proxmoxGroupByNodeDesc": "Umístí každý virtuální stroj do podsložky pojmenované podle uzlu, na kterém běží. Virtuální stroje se přesunou při migraci.",
+    "proxmoxGuestLinks": "Odkazy na {{name}}",
+    "proxmoxGuestNewHost": "Nový hostitel",
+    "proxmoxGuestNewHostHint": "Používá hostitele, který již máte. Klikněte pro vytvoření nového hostitele.",
+    "proxmoxGuestLinkHint": "Klikněte pro použití {{name}} místo nového hostitele",
+    "proxmoxResultLinked_one": "{{count}} propojený",
+    "proxmoxResultLinked_few": "{{count}} propojené",
+    "proxmoxResultLinked_many": "{{count}} propojených",
+    "proxmoxResultLinked_other": "{{count}} propojených"
   },
   "terminal": {
     "connected": "Připojeno"

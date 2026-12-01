@@ -115,7 +115,14 @@
     "proxmoxFolderNameDesc": "Где се увезени гости налазе. Ако је празно, користи се име кластера, или име овог хоста ако није у кластеру.",
     "proxmoxFolderNamePlaceholder": "Име кластера",
     "proxmoxGroupByNode": "Фасцикла по чвору",
-    "proxmoxGroupByNodeDesc": "Сваки гост се ставља у подфасциклу названу по чвору на коме ради. Гости се крећу када се мигрирају."
+    "proxmoxGroupByNodeDesc": "Сваки гост се ставља у подфасциклу названу по чвору на коме ради. Гости се крећу када се мигрирају.",
+    "proxmoxGuestLinks": "Везе ка {{name}}",
+    "proxmoxGuestNewHost": "Нови хост",
+    "proxmoxGuestNewHostHint": "Користи хоста који већ имате. Кликните да бисте направили нови хост.",
+    "proxmoxGuestLinkHint": "Кликните да бисте користили {{name}} уместо новог хоста",
+    "proxmoxResultLinked_one": "{{count}} повезан",
+    "proxmoxResultLinked_few": "{{count}} повезана",
+    "proxmoxResultLinked_other": "{{count}} повезаних"
   },
   "terminal": {
     "connected": "Повезано"

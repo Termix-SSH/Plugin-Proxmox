@@ -105,7 +105,12 @@
     "proxmoxFolderNameDesc": "가져온 게스트가 저장되는 위치입니다. 비워두면 클러스터 이름이 사용되며, 클러스터에 속하지 않은 경우 이 호스트의 이름이 사용됩니다.",
     "proxmoxFolderNamePlaceholder": "클러스터 이름",
     "proxmoxGroupByNode": "노드별 폴더",
-    "proxmoxGroupByNodeDesc": "각 게스트를 실행 중인 노드 이름으로 된 하위 폴더에 배치합니다. 게스트가 마이그레이션되면 폴더도 함께 이동합니다."
+    "proxmoxGroupByNodeDesc": "각 게스트를 실행 중인 노드 이름으로 된 하위 폴더에 배치합니다. 게스트가 마이그레이션되면 폴더도 함께 이동합니다.",
+    "proxmoxGuestLinks": "{{name}} 링크",
+    "proxmoxGuestNewHost": "새 호스트",
+    "proxmoxGuestNewHostHint": "기존 호스트를 사용합니다. 새 호스트를 만들려면 클릭하세요.",
+    "proxmoxGuestLinkHint": "새 호스트 대신 {{name}}을(를) 사용하려면 클릭하세요.",
+    "proxmoxResultLinked_other": "{{count}}개 연결됨"
   },
   "terminal": {
     "connected": "연결됨"

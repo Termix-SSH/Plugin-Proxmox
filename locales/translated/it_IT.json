@@ -115,7 +115,14 @@
     "proxmoxFolderNameDesc": "Dove vengono inserite le macchine virtuali importate. Se lasciata vuota, viene usato il nome del cluster, oppure il nome di questo host se non fa parte di un cluster.",
     "proxmoxFolderNamePlaceholder": "Nome del cluster",
     "proxmoxGroupByNode": "Cartella per nodo",
-    "proxmoxGroupByNodeDesc": "Inserisci ogni macchina virtuale in una sottocartella con il nome del nodo su cui è in esecuzione. Le macchine virtuali si spostano quando vengono migrate."
+    "proxmoxGroupByNodeDesc": "Inserisci ogni macchina virtuale in una sottocartella con il nome del nodo su cui è in esecuzione. Le macchine virtuali si spostano quando vengono migrate.",
+    "proxmoxGuestLinks": "Collegamenti a {{name}}",
+    "proxmoxGuestNewHost": "Nuovo host",
+    "proxmoxGuestNewHostHint": "Utilizza l'host esistente. Clicca per creare un nuovo host.",
+    "proxmoxGuestLinkHint": "Clicca per utilizzare {{name}} invece di un nuovo host",
+    "proxmoxResultLinked_one": "{{count}} collegato",
+    "proxmoxResultLinked_many": "{{count}} collegati",
+    "proxmoxResultLinked_other": "{{count}} collegati"
   },
   "terminal": {
     "connected": "Connesso"

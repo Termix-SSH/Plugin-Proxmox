@@ -115,7 +115,14 @@
     "proxmoxFolderNameDesc": "Gdje se uvozni gosti spremaju. Ako je prazno, koristi se naziv klastera ili naziv ovog hosta ako nije u klasteru.",
     "proxmoxFolderNamePlaceholder": "Naziv klastera",
     "proxmoxGroupByNode": "Mapa po čvoru",
-    "proxmoxGroupByNodeDesc": "Svaki gost se stavlja u podmapu nazvanu po čvoru na kojem se izvršava. Gosti se pomiču prilikom migracije."
+    "proxmoxGroupByNodeDesc": "Svaki gost se stavlja u podmapu nazvanu po čvoru na kojem se izvršava. Gosti se pomiču prilikom migracije.",
+    "proxmoxGuestLinks": "Veze za {{name}}",
+    "proxmoxGuestNewHost": "Novi host",
+    "proxmoxGuestNewHostHint": "Koristi host koji već imaš. Klikni za stvaranje novog hosta.",
+    "proxmoxGuestLinkHint": "Klikni za korištenje {{name}} umjesto novog hosta",
+    "proxmoxResultLinked_one": "{{count}} povezan",
+    "proxmoxResultLinked_few": "{{count}} povezana",
+    "proxmoxResultLinked_other": "{{count}} povezanih"
   },
   "terminal": {
     "connected": "Povezano"

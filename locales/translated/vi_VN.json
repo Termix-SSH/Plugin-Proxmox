@@ -105,7 +105,12 @@
     "proxmoxFolderNameDesc": "Nơi lưu trữ các máy khách được nhập. Để trống sẽ sử dụng tên cụm, hoặc tên của máy chủ này nếu nó không nằm trong cụm.",
     "proxmoxFolderNamePlaceholder": "Tên cụm",
     "proxmoxGroupByNode": "Thư mục cho mỗi nút",
-    "proxmoxGroupByNodeDesc": "Đặt mỗi máy khách vào một thư mục con mang tên của nút mà nó đang chạy. Máy khách sẽ di chuyển khi chúng được di chuyển (migrate)."
+    "proxmoxGroupByNodeDesc": "Đặt mỗi máy khách vào một thư mục con mang tên của nút mà nó đang chạy. Máy khách sẽ di chuyển khi chúng được di chuyển (migrate).",
+    "proxmoxGuestLinks": "Liên kết đến {{name}}",
+    "proxmoxGuestNewHost": "Máy chủ mới",
+    "proxmoxGuestNewHostHint": "Sử dụng máy chủ bạn đã có. Nhấp để tạo máy chủ mới thay thế.",
+    "proxmoxGuestLinkHint": "Nhấp để sử dụng {{name}} thay vì máy chủ mới",
+    "proxmoxResultLinked_other": "{{count}} liên kết"
   },
   "terminal": {
     "connected": "Đã kết nối"

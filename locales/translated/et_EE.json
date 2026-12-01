@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Kuhu imporditud külalised paigutatakse. Tühjaks jättes kasutatakse klatri nime või selle hosti nime, kui see ei kuulu klatri.",
     "proxmoxFolderNamePlaceholder": "Klatri nimi",
     "proxmoxGroupByNode": "Kaust iga sõlme kohta",
-    "proxmoxGroupByNodeDesc": "Paiguta iga külaline alamkausta, mille nimi vastab sõlmel, kus see töötab. Külalised liiguvad koos migratsiooniga."
+    "proxmoxGroupByNodeDesc": "Paiguta iga külaline alamkausta, mille nimi vastab sõlmel, kus see töötab. Külalised liiguvad koos migratsiooniga.",
+    "proxmoxGuestLinks": "Lingid asjale {{name}}",
+    "proxmoxGuestNewHost": "Uus peremeesmasin",
+    "proxmoxGuestNewHostHint": "Kasutab juba olemasolevat peremeesmasinat. Klõpsake, et luua uus peremeesmasin.",
+    "proxmoxGuestLinkHint": "Klõpsake, et kasutada {{name}} asemel uut peremeesmasinat",
+    "proxmoxResultLinked_one": "{{count}} seotud",
+    "proxmoxResultLinked_other": "{{count}} seotud"
   },
   "terminal": {
     "connected": "Ühendatud"

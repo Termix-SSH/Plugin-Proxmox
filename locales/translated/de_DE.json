@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Dorthin werden importierte Gäste verschoben. Wenn leer, wird der Clustername oder der Name dieses Hosts verwendet, wenn er nicht Teil eines Clusters ist.",
     "proxmoxFolderNamePlaceholder": "Clustername",
     "proxmoxGroupByNode": "Ordner pro Knoten",
-    "proxmoxGroupByNodeDesc": "Jeder Gast wird in einen Unterordner mit dem Namen des Knotens, auf dem er läuft, verschoben. Gäste werden bei Migrationen verschoben."
+    "proxmoxGroupByNodeDesc": "Jeder Gast wird in einen Unterordner mit dem Namen des Knotens, auf dem er läuft, verschoben. Gäste werden bei Migrationen verschoben.",
+    "proxmoxGuestLinks": "Links zu {{name}}",
+    "proxmoxGuestNewHost": "Neuer Host",
+    "proxmoxGuestNewHostHint": "Verwendet den bereits vorhandenen Host. Klicken Sie hier, um stattdessen einen neuen Host zu erstellen.",
+    "proxmoxGuestLinkHint": "Klicken Sie hier, um stattdessen {{name}} anstelle eines neuen Hosts zu verwenden",
+    "proxmoxResultLinked_one": "{{count}} verknüpft",
+    "proxmoxResultLinked_other": "{{count}} verknüpft"
   },
   "terminal": {
     "connected": "Verbunden"

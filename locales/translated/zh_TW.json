@@ -105,7 +105,12 @@
     "proxmoxFolderNameDesc": "匯入的 Guest 存放位置。留空時將使用叢集名稱，若未加入叢集則使用此主機名稱。",
     "proxmoxFolderNamePlaceholder": "叢集名稱",
     "proxmoxGroupByNode": "依節點分資料夾",
-    "proxmoxGroupByNodeDesc": "將每個 Guest 放入以其執行節點命名的子資料夾中。Guest 遷移時會隨之移動。"
+    "proxmoxGroupByNodeDesc": "將每個 Guest 放入以其執行節點命名的子資料夾中。Guest 遷移時會隨之移動。",
+    "proxmoxGuestLinks": "連結至 {{name}}",
+    "proxmoxGuestNewHost": "新增主機",
+    "proxmoxGuestNewHostHint": "使用您現有的主機。按一下可改為建立新主機。",
+    "proxmoxGuestLinkHint": "按一下可改為使用 {{name}} 而非新主機",
+    "proxmoxResultLinked_other": "{{count}} 個已連結"
   },
   "terminal": {
     "connected": "已連線"

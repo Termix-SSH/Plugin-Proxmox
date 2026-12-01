@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Hvor importerede gæster placeres. Hvis feltet er tomt, bruges cluster-navnet, eller dette værts navn, hvis det ikke er en del af et cluster.",
     "proxmoxFolderNamePlaceholder": "Cluster-navn",
     "proxmoxGroupByNode": "Mappe pr. node",
-    "proxmoxGroupByNodeDesc": "Placer hver gæst i en undermappe navngivet efter den node, den kører på. Gæster flyttes, når de migrerer."
+    "proxmoxGroupByNodeDesc": "Placer hver gæst i en undermappe navngivet efter den node, den kører på. Gæster flyttes, når de migrerer.",
+    "proxmoxGuestLinks": "Links til {{name}}",
+    "proxmoxGuestNewHost": "Ny vært",
+    "proxmoxGuestNewHostHint": "Bruger den vært, du allerede har. Klik for at oprette en ny vært i stedet.",
+    "proxmoxGuestLinkHint": "Klik for at bruge {{name}} i stedet for en ny vært",
+    "proxmoxResultLinked_one": "{{count}} linket",
+    "proxmoxResultLinked_other": "{{count}} linket"
   },
   "terminal": {
     "connected": "Forbundet"

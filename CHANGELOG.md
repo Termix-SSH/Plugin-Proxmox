@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.1
+
+### Added
+
+- Discovered guests link to hosts you already have with the same address or name, instead of making a copy
+
+### Fixed
+
+- Avoid rewriting hosts during Proxmox auto-sync when discovery finds no changes
+- Let guest consoles fill the available height
+
 ## 1.4.0
 
 ### Added

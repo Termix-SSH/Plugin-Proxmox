@@ -120,7 +120,15 @@
     "proxmoxFolderNameDesc": "Kam sa umiestnia importovaní hostia. Ak je pole prázdne, použije sa názov klastra, alebo názov tohto hostiteľa, ak nie je súčasťou klastra.",
     "proxmoxFolderNamePlaceholder": "Názov klastra",
     "proxmoxGroupByNode": "Priečinok pre každý uzol",
-    "proxmoxGroupByNodeDesc": "Umiestni každého hostiteľa do podpriečinka pomenovaného podľa uzla, na ktorom beží. Hostia sa presunú pri migrácii."
+    "proxmoxGroupByNodeDesc": "Umiestni každého hostiteľa do podpriečinka pomenovaného podľa uzla, na ktorom beží. Hostia sa presunú pri migrácii.",
+    "proxmoxGuestLinks": "Odkazy na {{name}}",
+    "proxmoxGuestNewHost": "Nový hostiteľ",
+    "proxmoxGuestNewHostHint": "Používa už existujúci hostiteľ. Kliknutím vytvoríte nový hostiteľ.",
+    "proxmoxGuestLinkHint": "Kliknutím použijete {{name}} namiesto nového hostiteľa",
+    "proxmoxResultLinked_one": "{{count}} prepojený",
+    "proxmoxResultLinked_few": "{{count}} prepojené",
+    "proxmoxResultLinked_many": "{{count}} prepojených",
+    "proxmoxResultLinked_other": "{{count}} prepojených"
   },
   "terminal": {
     "connected": "Pripojené"

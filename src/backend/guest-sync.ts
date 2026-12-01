@@ -14,6 +14,11 @@ export type ProxmoxSource = {
   lastSeenAt?: string;
   lastStatus?: string;
   missingSince?: string | null;
+  /**
+   * Set when the guest was linked to a host the user made before. Sync then
+   * keeps that host's name, folder and login and only follows the address.
+   */
+  linked?: boolean;
 };
 
 export function parseJsonObject(value: unknown): Record<string, unknown> {
@@ -96,6 +101,36 @@ export function indexImportedGuests<H extends { id: unknown }>(
     out.set(key, { host, config, source });
   }
   return out;
+}
+
+/**
+ * A host the user made before importing that is this guest: same address,
+ * not imported from Proxmox and not the Proxmox host itself. Only an address
+ * that one host has counts, so a shared placeholder never links.
+ */
+export function findLinkableHost<H extends { id: unknown; ip?: unknown }>(
+  hosts: H[],
+  configs: Array<{ hostId: number; value: unknown }>,
+  guestIp: string | null | undefined,
+  sourceHostId: number,
+  taken: Set<unknown> = new Set(),
+): H | null {
+  const ip = guestIp?.trim();
+  if (!ip || ip === "0.0.0.0") return null;
+  const imported = new Set(
+    configs
+      .filter((c) => getProxmoxSource(c.value))
+      .map((c) => Number(c.hostId)),
+  );
+  const matches = hosts.filter(
+    (host) =>
+      typeof host.ip === "string" &&
+      host.ip.trim() === ip &&
+      Number(host.id) !== sourceHostId &&
+      !imported.has(Number(host.id)) &&
+      !taken.has(host.id),
+  );
+  return matches.length === 1 ? matches[0]! : null;
 }
 
 const writeLocks = new Map<string, Promise<void>>();

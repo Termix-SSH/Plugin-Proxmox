@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Ide kerülnek az importált vendégrendszerek. Ha üres, a klaszter neve, vagy ha nincs klaszterben, akkor ennek a hosztnek a neve lesz használva.",
     "proxmoxFolderNamePlaceholder": "Klaszter neve",
     "proxmoxGroupByNode": "Mappa csománonként",
-    "proxmoxGroupByNodeDesc": "Minden vendégrendszert tegyél egy alcsoportba, amely a futtatási csomópont nevét viseli. A vendégrendszerek akkor is mozognak, amikor migrálnak."
+    "proxmoxGroupByNodeDesc": "Minden vendégrendszert tegyél egy alcsoportba, amely a futtatási csomópont nevét viseli. A vendégrendszerek akkor is mozognak, amikor migrálnak.",
+    "proxmoxGuestLinks": "Hivatkozások a(z) {{name}} elemhez",
+    "proxmoxGuestNewHost": "Új gazdagép",
+    "proxmoxGuestNewHostHint": "A már meglévő gazdagépet használja. Kattintson ide, ha új gazdagépet szeretne létrehozni.",
+    "proxmoxGuestLinkHint": "Kattintson ide, ha a(z) {{name}} elemet szeretné használni új gazdagép helyett",
+    "proxmoxResultLinked_one": "{{count}} összekötve",
+    "proxmoxResultLinked_other": "{{count}} összekötve"
   },
   "terminal": {
     "connected": "Csatlakozva"

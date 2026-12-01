@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Hvor importerte gjester plasseres. Hvis feltet er tomt, brukes klusterets navn, eller navnet på denne verten hvis den ikke er i et kluster.",
     "proxmoxFolderNamePlaceholder": "Klusterets navn",
     "proxmoxGroupByNode": "Mappe per node",
-    "proxmoxGroupByNodeDesc": "Plasser hver gjest i en undermappe oppkalt etter noden den kjører på. Gjestene flyttes automatisk ved migrering."
+    "proxmoxGroupByNodeDesc": "Plasser hver gjest i en undermappe oppkalt etter noden den kjører på. Gjestene flyttes automatisk ved migrering.",
+    "proxmoxGuestLinks": "Lenker til {{name}}",
+    "proxmoxGuestNewHost": "Ny vert",
+    "proxmoxGuestNewHostHint": "Bruker verten du allerede har. Klikk for å lage en ny vert i stedet.",
+    "proxmoxGuestLinkHint": "Klikk for å bruke {{name}} i stedet for en ny vert",
+    "proxmoxResultLinked_one": "{{count}} koblet",
+    "proxmoxResultLinked_other": "{{count}} koblet"
   },
   "terminal": {
     "connected": "Tilkoblet"

@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Waar ingevoerde gaste heen gaan. As dit leeg is, word die klustername gebruik, of die naam van hierdie gasheer as dit nie in 'n kluster is nie.",
     "proxmoxFolderNamePlaceholder": "Klustername",
     "proxmoxGroupByNode": "Vouergids per node",
-    "proxmoxGroupByNodeDesc": "Plaas elke gas in 'n subgids wat vernoem is na die node waarop dit loop. Gaste beweeg wanneer hulle migreer."
+    "proxmoxGroupByNodeDesc": "Plaas elke gas in 'n subgids wat vernoem is na die node waarop dit loop. Gaste beweeg wanneer hulle migreer.",
+    "proxmoxGuestLinks": "Skakels na {{name}}",
+    "proxmoxGuestNewHost": "Nuwe gasheer",
+    "proxmoxGuestNewHostHint": "Gebruik die gasheer wat jy reeds het. Klik om eerder 'n nuwe gasheer te skep.",
+    "proxmoxGuestLinkHint": "Klik om {{name}} te gebruik in plaas van 'n nuwe gasheer",
+    "proxmoxResultLinked_one": "{{count}} gekoppel",
+    "proxmoxResultLinked_other": "{{count}} gekoppel"
   },
   "terminal": {
     "connected": "Verbind"

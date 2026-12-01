@@ -115,7 +115,14 @@
     "proxmoxFolderNameDesc": "Emplacement des invités importés. Laisser vide pour utiliser le nom du cluster, ou le nom de cet hôte s'il n'appartient à aucun cluster.",
     "proxmoxFolderNamePlaceholder": "Nom du cluster",
     "proxmoxGroupByNode": "Un dossier par nœud",
-    "proxmoxGroupByNodeDesc": "Placer chaque invité dans un sous-dossier nommé d'après le nœud sur lequel il s'exécute. Les invités se déplacent lors de leur migration."
+    "proxmoxGroupByNodeDesc": "Placer chaque invité dans un sous-dossier nommé d'après le nœud sur lequel il s'exécute. Les invités se déplacent lors de leur migration.",
+    "proxmoxGuestLinks": "Liens vers {{name}}",
+    "proxmoxGuestNewHost": "Nouvel hôte",
+    "proxmoxGuestNewHostHint": "Utilise l'hôte que vous avez déjà. Cliquez pour créer un nouvel hôte à la place.",
+    "proxmoxGuestLinkHint": "Cliquez pour utiliser {{name}} au lieu d'un nouvel hôte",
+    "proxmoxResultLinked_one": "{{count}} lié",
+    "proxmoxResultLinked_many": "{{count}} liés",
+    "proxmoxResultLinked_other": "{{count}} liés"
   },
   "terminal": {
     "connected": "Connecté"

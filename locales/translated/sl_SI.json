@@ -120,7 +120,15 @@
     "proxmoxFolderNameDesc": "Kam se uvozijo gostje. Če je prazno, se uporabi ime klasterja ali ime tega gostitelja, če ni v klasterju.",
     "proxmoxFolderNamePlaceholder": "Ime klasterja",
     "proxmoxGroupByNode": "Mapa na vozlišče",
-    "proxmoxGroupByNodeDesc": "Vsakega gosta dajte v podmapo, poimenovano po vozlišču, na katerem teče. Gosti se premaknejo ob migraciji."
+    "proxmoxGroupByNodeDesc": "Vsakega gosta dajte v podmapo, poimenovano po vozlišču, na katerem teče. Gosti se premaknejo ob migraciji.",
+    "proxmoxGuestLinks": "Povezave do {{name}}",
+    "proxmoxGuestNewHost": "Nov gostitelj",
+    "proxmoxGuestNewHostHint": "Uporablja gostitelja, ki ga že imate. Kliknite, če želite namesto tega ustvariti novega gostitelja.",
+    "proxmoxGuestLinkHint": "Kliknite, če želite namesto novega gostitelja uporabiti {{name}}",
+    "proxmoxResultLinked_one": "{{count}} povezana",
+    "proxmoxResultLinked_two": "{{count}} povezani",
+    "proxmoxResultLinked_few": "{{count}} povezane",
+    "proxmoxResultLinked_other": "{{count}} povezanih"
   },
   "terminal": {
     "connected": "Povezano"

@@ -115,7 +115,14 @@
     "proxmoxFolderNameDesc": "Kur nonāk importētās viesmācīņas. Ja atstāts tukšs, tiek izmantots klastera nosaukums vai šī mezgla nosaukums, ja tas nav klasterī.",
     "proxmoxFolderNamePlaceholder": "Klastera nosaukums",
     "proxmoxGroupByNode": "Mapne katram mezglam",
-    "proxmoxGroupByNodeDesc": "Katru viesmācīņu novieto apakšmapē ar nosaukumu pēc mezgla, uz kura tā darbojas. Viesmācīņas pārvietojas, kad tās migrē."
+    "proxmoxGroupByNodeDesc": "Katru viesmācīņu novieto apakšmapē ar nosaukumu pēc mezgla, uz kura tā darbojas. Viesmācīņas pārvietojas, kad tās migrē.",
+    "proxmoxGuestLinks": "Saites uz {{name}}",
+    "proxmoxGuestNewHost": "Jauns resurss",
+    "proxmoxGuestNewHostHint": "Izmanto jau esošo resursu. Noklikšķiniet, lai izveidotu jaunu resursu.",
+    "proxmoxGuestLinkHint": "Noklikšķiniet, lai izmantotu {{name}} nevis jaunu resursu",
+    "proxmoxResultLinked_zero": "0 saistīts",
+    "proxmoxResultLinked_one": "{{count}} saistīts",
+    "proxmoxResultLinked_other": "{{count}} saistīti"
   },
   "terminal": {
     "connected": "Savienots"

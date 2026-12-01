@@ -120,7 +120,15 @@
     "proxmoxFolderNameDesc": "Gdzie trafiają zaimportowane maszyny wirtualne. Jeśli pole jest puste, używana jest nazwa klastra lub nazwa tego hosta, jeśli nie należy do klastra.",
     "proxmoxFolderNamePlaceholder": "Nazwa klastra",
     "proxmoxGroupByNode": "Folder dla każdego węzła",
-    "proxmoxGroupByNodeDesc": "Umieść każdą maszynę wirtualną w podfolderze nazwanym po węźle, na którym działa. Maszyny wirtualne przenoszą się podczas migracji."
+    "proxmoxGroupByNodeDesc": "Umieść każdą maszynę wirtualną w podfolderze nazwanym po węźle, na którym działa. Maszyny wirtualne przenoszą się podczas migracji.",
+    "proxmoxGuestLinks": "Linki do {{name}}",
+    "proxmoxGuestNewHost": "Nowy host",
+    "proxmoxGuestNewHostHint": "Używa już istniejącego hosta. Kliknij, aby utworzyć nowy host.",
+    "proxmoxGuestLinkHint": "Kliknij, aby użyć {{name}} zamiast nowego hosta",
+    "proxmoxResultLinked_one": "{{count}} połączony",
+    "proxmoxResultLinked_few": "{{count}} połączone",
+    "proxmoxResultLinked_many": "{{count}} połączonych",
+    "proxmoxResultLinked_other": "{{count}} połączonych"
   },
   "terminal": {
     "connected": "Połączono"

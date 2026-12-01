@@ -105,7 +105,12 @@
     "proxmoxFolderNameDesc": "Tempat tamu yang diimpor akan disimpan. Kosongkan untuk menggunakan nama kluster, atau nama host ini jika tidak berada dalam kluster.",
     "proxmoxFolderNamePlaceholder": "Nama kluster",
     "proxmoxGroupByNode": "Folder per node",
-    "proxmoxGroupByNodeDesc": "Letakkan setiap tamu dalam subfolder yang dinamai sesuai node tempatnya berjalan. Tamu akan berpindah saat bermigrasi."
+    "proxmoxGroupByNodeDesc": "Letakkan setiap tamu dalam subfolder yang dinamai sesuai node tempatnya berjalan. Tamu akan berpindah saat bermigrasi.",
+    "proxmoxGuestLinks": "Tautan ke {{name}}",
+    "proxmoxGuestNewHost": "Host baru",
+    "proxmoxGuestNewHostHint": "Menggunakan host yang sudah Anda miliki. Klik untuk membuat host baru.",
+    "proxmoxGuestLinkHint": "Klik untuk menggunakan {{name}} alih-alih host baru",
+    "proxmoxResultLinked_other": "{{count}} terhubung"
   },
   "terminal": {
     "connected": "Terhubung"

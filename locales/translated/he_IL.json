@@ -115,7 +115,14 @@
     "proxmoxFolderNameDesc": "לאן ייכנסו האורחים המיובאים. השארה ריקה תשתמש בשם הקלאסטר, או בשם המארח כשהוא לא בקלאסטר.",
     "proxmoxFolderNamePlaceholder": "שם קלאסטר",
     "proxmoxGroupByNode": "תיקייה לכל צומת",
-    "proxmoxGroupByNodeDesc": "הכנס כל אורח לתיקייה משנה לפי שם הצומת שבו הוא רץ. אורחים יעברו תיקייה כשהם ייגרו."
+    "proxmoxGroupByNodeDesc": "הכנס כל אורח לתיקייה משנה לפי שם הצומת שבו הוא רץ. אורחים יעברו תיקייה כשהם ייגרו.",
+    "proxmoxGuestLinks": "קישורים ל-{{name}}",
+    "proxmoxGuestNewHost": "מארח חדש",
+    "proxmoxGuestNewHostHint": "משתמש במארח שכבר יש לך. לחץ כדי ליצור מארח חדש במקום.",
+    "proxmoxGuestLinkHint": "לחץ כדי להשתמש ב-{{name}} במקום במארח חדש",
+    "proxmoxResultLinked_one": "{{count}} מקושר",
+    "proxmoxResultLinked_two": "{{count}} מקושרים",
+    "proxmoxResultLinked_other": "{{count}} מקושרים"
   },
   "terminal": {
     "connected": "מחובר"

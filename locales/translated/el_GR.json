@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Πού πάνε τα εισαγόμενα guests. Αν είναι κενό, χρησιμοποιείται το όνομα του cluster ή το όνομα αυτού του host αν δεν ανήκει σε cluster.",
     "proxmoxFolderNamePlaceholder": "Όνομα cluster",
     "proxmoxGroupByNode": "Φάκελος ανά node",
-    "proxmoxGroupByNodeDesc": "Τοποθέτηση κάθε guest σε υποφάκελο με το όνομα του node που τρέχει. Τα guests μετακινούνται όταν μεταναστεύουν."
+    "proxmoxGroupByNodeDesc": "Τοποθέτηση κάθε guest σε υποφάκελο με το όνομα του node που τρέχει. Τα guests μετακινούνται όταν μεταναστεύουν.",
+    "proxmoxGuestLinks": "Σύνδεσμοι προς το {{name}}",
+    "proxmoxGuestNewHost": "Νέος υπολογιστής",
+    "proxmoxGuestNewHostHint": "Χρησιμοποιεί τον υπάρχοντα υπολογιστή. Κάντε κλικ για να δημιουργήσετε έναν νέο.",
+    "proxmoxGuestLinkHint": "Κάντε κλικ για να χρησιμοποιήσετε το {{name}} αντί για νέο υπολογιστή",
+    "proxmoxResultLinked_one": "{{count}} συνδεδεμένο",
+    "proxmoxResultLinked_other": "{{count}} συνδεδεμένα"
   },
   "terminal": {
     "connected": "Συνδεδεμένος"

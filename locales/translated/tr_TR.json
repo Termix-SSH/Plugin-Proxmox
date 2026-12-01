@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "İçe aktarılan misafirlerin gideceği yer. Boş bırakılırsa küme adı, küme içinde değilse bu sunucunun adı kullanılır.",
     "proxmoxFolderNamePlaceholder": "Küme adı",
     "proxmoxGroupByNode": "Düğüm başına klasör",
-    "proxmoxGroupByNodeDesc": "Her misafiri, çalıştığı düğümün adıyla adlandırılmış bir alt klasöre yerleştir. Misafirler göç ettiğinde klasörler de değişir."
+    "proxmoxGroupByNodeDesc": "Her misafiri, çalıştığı düğümün adıyla adlandırılmış bir alt klasöre yerleştir. Misafirler göç ettiğinde klasörler de değişir.",
+    "proxmoxGuestLinks": "Bağlantılar {{name}}",
+    "proxmoxGuestNewHost": "Yeni ana bilgisayar",
+    "proxmoxGuestNewHostHint": "Zaten sahip olduğunuz ana bilgisayarı kullanır. Bunun yerine yeni bir ana bilgisayar oluşturmak için tıklayın.",
+    "proxmoxGuestLinkHint": "Yeni bir ana bilgisayar yerine {{name}} kullanmak için tıklayın",
+    "proxmoxResultLinked_one": "{{count}} bağlantılı",
+    "proxmoxResultLinked_other": "{{count}} bağlantılı"
   },
   "terminal": {
     "connected": "Bağlı"

@@ -110,7 +110,13 @@
     "proxmoxFolderNameDesc": "Där importerade gäster hamnar. Lämna tomt för att använda klusternamnet, eller värdens namn om den inte är i ett kluster.",
     "proxmoxFolderNamePlaceholder": "Klusternamn",
     "proxmoxGroupByNode": "En mapp per nod",
-    "proxmoxGroupByNodeDesc": "Placera varje gäst i en undermapp med samma namn som noden den körs på. Gäster flyttas när de migrerar."
+    "proxmoxGroupByNodeDesc": "Placera varje gäst i en undermapp med samma namn som noden den körs på. Gäster flyttas när de migrerar.",
+    "proxmoxGuestLinks": "Länkar till {{name}}",
+    "proxmoxGuestNewHost": "Ny värd",
+    "proxmoxGuestNewHostHint": "Använder den värd du redan har. Klicka för att skapa en ny värd istället.",
+    "proxmoxGuestLinkHint": "Klicka för att använda {{name}} istället för en ny värd",
+    "proxmoxResultLinked_one": "{{count}} länkad",
+    "proxmoxResultLinked_other": "{{count}} länkade"
   },
   "terminal": {
     "connected": "Ansluten"

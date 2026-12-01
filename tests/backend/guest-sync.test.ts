@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   acquireWriteLock,
+  findLinkableHost,
   getProxmoxSource,
   guestFolder,
   indexImportedGuests,
@@ -204,5 +205,34 @@ describe("acquireWriteLock", () => {
     const other = await acquireWriteLock("user-3");
     other();
     release();
+  });
+});
+
+describe("findLinkableHost (#24)", () => {
+  const hosts = [
+    { id: 1, ip: "10.0.0.1" },
+    { id: 2, ip: "10.0.0.5" },
+    { id: 3, ip: "10.0.0.6" },
+    { id: 4, ip: "10.0.0.6" },
+    { id: 5, ip: "10.0.0.7" },
+  ];
+  const configs = [{ hostId: 5, value: { source } }];
+
+  it("finds the one host the user made with the guest's address", () => {
+    expect(findLinkableHost(hosts, configs, "10.0.0.5", 1)?.id).toBe(2);
+  });
+
+  it("skips the Proxmox host, imported hosts and shared addresses", () => {
+    expect(findLinkableHost(hosts, configs, "10.0.0.1", 1)).toBeNull();
+    expect(findLinkableHost(hosts, configs, "10.0.0.7", 1)).toBeNull();
+    expect(findLinkableHost(hosts, configs, "10.0.0.6", 1)).toBeNull();
+    expect(findLinkableHost(hosts, configs, "0.0.0.0", 1)).toBeNull();
+    expect(findLinkableHost(hosts, configs, null, 1)).toBeNull();
+  });
+
+  it("links a host to one guest only", () => {
+    expect(
+      findLinkableHost(hosts, configs, "10.0.0.5", 1, new Set([2])),
+    ).toBeNull();
   });
 });

@@ -115,7 +115,14 @@
     "proxmoxFolderNameDesc": "Dónde se colocan los invitados importados. Si está vacío, se usa el nombre del clúster o el nombre de este host si no pertenece a un clúster.",
     "proxmoxFolderNamePlaceholder": "Nombre del clúster",
     "proxmoxGroupByNode": "Carpeta por nodo",
-    "proxmoxGroupByNodeDesc": "Coloca cada invitado en una subcarpeta con el nombre del nodo donde se ejecuta. Los invitados se mueven cuando migran."
+    "proxmoxGroupByNodeDesc": "Coloca cada invitado en una subcarpeta con el nombre del nodo donde se ejecuta. Los invitados se mueven cuando migran.",
+    "proxmoxGuestLinks": "Enlaces a {{name}}",
+    "proxmoxGuestNewHost": "Nuevo host",
+    "proxmoxGuestNewHostHint": "Utiliza el host que ya tienes. Haz clic para crear un nuevo host.",
+    "proxmoxGuestLinkHint": "Haz clic para usar {{name}} en lugar de un nuevo host",
+    "proxmoxResultLinked_one": "{{count}} vinculado",
+    "proxmoxResultLinked_many": "{{count}} vinculados",
+    "proxmoxResultLinked_other": "{{count}} vinculados"
   },
   "terminal": {
     "connected": "Conectado"
