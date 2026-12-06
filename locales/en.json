@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Cluster name",
     "proxmoxGroupByNode": "Folder per node",
     "proxmoxGroupByNodeDesc": "Put each guest in a subfolder named after the node it runs on. Guests move when they migrate.",
+    "proxmoxNestUnderNode": "Nest guests under their node",
+    "proxmoxNestUnderNodeDesc": "Put each guest under the host of the node it runs on, when that node is one of your hosts. Guests move when they migrate.",
     "proxmoxGuestLinks": "Links to {{name}}",
     "proxmoxGuestNewHost": "New host",
     "proxmoxGuestNewHostHint": "Uses the host you already have. Click to make a new host instead.",

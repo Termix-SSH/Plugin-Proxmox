@@ -1,5 +1,5 @@
 import type { TermixApp } from "@termix-ssh/plugin-sdk/frontend";
-import type { ProxmoxDiscoverResult } from "./types";
+import type { ProxmoxDiscoverResult, ProxmoxNodeInfo } from "./types";
 
 let current: TermixApp | null = null;
 
@@ -116,9 +116,11 @@ export interface ProxmoxImportResult {
 
 export async function importProxmoxHosts(
   hosts: Record<string, unknown>[],
+  nodes: ProxmoxNodeInfo[] = [],
 ): Promise<ProxmoxImportResult> {
   const response = await app().api.post<ProxmoxImportResult>("/import", {
     hosts,
+    nodes,
   });
   return response.data;
 }

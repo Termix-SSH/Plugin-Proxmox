@@ -124,6 +124,7 @@ export interface ProxmoxHostConfig {
   markMissingGuests?: boolean;
   folderName?: string;
   groupByNode?: boolean;
+  nestUnderNode?: boolean;
   lastSyncAt?: string;
   lastSyncStatus?: "success" | "error";
   lastSyncError?: string | null;
@@ -153,4 +154,12 @@ export interface ProxmoxDiscoverResult {
   defaultCredentialId: number | null;
   jumpHosts?: unknown[] | null;
   clusterName?: string | null;
+  /** The cluster's nodes, sent back on import to nest guests. */
+  nodes?: ProxmoxNodeInfo[];
+}
+
+export interface ProxmoxNodeInfo {
+  name: string;
+  ip: string | null;
+  local: boolean;
 }

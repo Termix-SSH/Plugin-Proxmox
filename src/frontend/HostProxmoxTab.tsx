@@ -225,6 +225,20 @@ export function HostProxmoxTab({
               />
             </SettingRow>
             <SettingRow
+              label={t("hosts.proxmoxNestUnderNode")}
+              description={t("hosts.proxmoxNestUnderNodeDesc")}
+            >
+              <FakeSwitch
+                checked={cfg.nestUnderNode === true}
+                onChange={(v) =>
+                  setField("proxmoxConfig", {
+                    ...cfg,
+                    nestUnderNode: v,
+                  })
+                }
+              />
+            </SettingRow>
+            <SettingRow
               label={t("hosts.proxmoxAutoSync")}
               description={t("hosts.proxmoxAutoSyncDesc")}
             >

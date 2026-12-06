@@ -3,9 +3,9 @@ import { isDeepStrictEqual } from "node:util";
 import type { Client as SSHClient } from "ssh2";
 import { execElevated } from "@termix-ssh/plugin-sdk/host-commands";
 import type {
+  PluginContext,
   PluginHostCreateInput,
   PluginHostJumpHost,
-  PluginHostUpdateInput,
   PluginSshHost,
 } from "@termix-ssh/plugin-sdk/backend";
 import { connectSsh } from "./ssh.js";
@@ -18,12 +18,25 @@ import {
   indexImportedGuests,
   findLinkableHost,
   parseJsonObject,
+  getProxmoxSource,
   guestFolder,
-  nextGuestFolder,
   parseClusterName,
   proxmoxSourceKey,
   type ProxmoxSource,
 } from "./guest-sync.js";
+import {
+  canNest,
+  discoveredNodes,
+  findNodeHosts,
+  guestPlacement,
+  isUnderGuest,
+  parseClusterNodes,
+  readNodes,
+  writeGuestHost,
+  type GuestHostInput,
+  type GuestPlacement,
+  type ProxmoxNodeInfo,
+} from "./guest-nesting.js";
 
 /** A thrown value's message, or the fallback when it is not an Error. */
 function getErrorMessage(error: unknown, fallback = "Unknown error"): string {
@@ -140,7 +153,7 @@ function matchesAny(name: string, patterns: string[]): boolean {
   return patterns.some((p) => lower.includes(p.toLowerCase()));
 }
 
-function parseProxmoxConfig(raw: unknown): {
+export function parseProxmoxConfig(raw: unknown): {
   windowsPatterns: string[];
   dockerPatterns: string[];
   preferredPrefixes: string[];
@@ -151,6 +164,7 @@ function parseProxmoxConfig(raw: unknown): {
   markMissingGuests: boolean;
   folderName: string;
   groupByNode: boolean;
+  nestUnderNode: boolean;
 } {
   const split = (s: string) =>
     s
@@ -169,6 +183,7 @@ function parseProxmoxConfig(raw: unknown): {
       markMissingGuests: true,
       folderName: "",
       groupByNode: false,
+      nestUnderNode: false,
     };
   }
   const cfg = raw as Record<string, unknown>;
@@ -204,10 +219,11 @@ function parseProxmoxConfig(raw: unknown): {
     markMissingGuests: cfg.markMissingGuests !== false,
     folderName: typeof cfg.folderName === "string" ? cfg.folderName.trim() : "",
     groupByNode: cfg.groupByNode === true,
+    nestUnderNode: cfg.nestUnderNode === true,
   };
 }
 
-type ProxmoxGuest = {
+export type ProxmoxGuest = {
   name: string;
   vmid: number;
   type: "qemu" | "lxc";
@@ -290,6 +306,7 @@ async function discoverProxmoxGuestsForHost(
   jumpHosts: unknown[] | null;
   config: ReturnType<typeof parseProxmoxConfig>;
   clusterName: string | null;
+  nodes: ProxmoxNodeInfo[];
 }> {
   const ctx = pluginCtx();
   const proxmoxCfgRaw = await ctx.settings.getHost(
@@ -336,13 +353,12 @@ async function discoverProxmoxGuestsForHost(
 
     // Every node of a cluster lists the whole cluster's guests, so the
     // cluster's name lets the other nodes find guests already imported.
-    const clusterName = parseClusterName(
-      await execPveshCommand(
-        client,
-        "pvesh get /cluster/status --output-format json 2>/dev/null",
-        hostWithSudo.sudoPassword,
-      ).catch(() => ""),
-    );
+    const clusterStatus = await execPveshCommand(
+      client,
+      "pvesh get /cluster/status --output-format json 2>/dev/null",
+      hostWithSudo.sudoPassword,
+    ).catch(() => "");
+    const clusterName = parseClusterName(clusterStatus);
 
     let resources: Array<Record<string, unknown>>;
     try {
@@ -531,6 +547,7 @@ async function discoverProxmoxGuestsForHost(
       jumpHosts: parseProxmoxJumpHosts(hostWithSudo.jumpHosts),
       config,
       clusterName,
+      nodes: discoveredNodes(parseClusterNodes(clusterStatus), resources),
     };
   } finally {
     // dispose also closes the jump hosts the connection went through.
@@ -574,207 +591,7 @@ async function syncProxmoxHost(
   try {
     const discovery = await discoverProxmoxGuestsForHost(userId, sourceHostId);
     releaseWrites = await acquireWriteLock(userId);
-    const sourceHostName = String(discovery.host.name || "Proxmox");
-    const defaultCredentialId =
-      discovery.config.defaultCredentialId ?? discovery.credentialId ?? null;
-    const importAuth = resolveProxmoxImportAuth(
-      discovery.config.defaultAuthType,
-      defaultCredentialId,
-    );
-    const now = new Date().toISOString();
-
-    const owned = await ctx.hosts.listOwned();
-    const sourceSyncId =
-      owned.find((host) => host.id === sourceHostId)?.syncId ?? null;
-    const { clusterName } = discovery;
-    const configValues = await ctx.settings.listHostValues("proxmoxConfig");
-    const existingBySource = indexImportedGuests(
-      owned,
-      configValues,
-      sourceHostId,
-      sourceSyncId,
-      clusterName,
-    );
-    const linkedNow = new Set<unknown>();
-    const folderOptions = {
-      folderName: discovery.config.folderName,
-      clusterName,
-      sourceHostName,
-      groupByNode: discovery.config.groupByNode,
-    };
-    const managedFolders = [
-      guestFolder({ ...folderOptions, groupByNode: false, node: "" }),
-      sourceHostName,
-    ];
-
-    const seen = new Set<string>();
-    for (const guest of discovery.guests) {
-      const key = proxmoxSourceKey({ sourceHostId, ...guest });
-      seen.add(key);
-      let imported = existingBySource.get(key);
-      if (!imported) {
-        // A host the user made before for this guest gets linked, not doubled.
-        const match = findLinkableHost(
-          owned,
-          configValues,
-          guest.ip,
-          sourceHostId,
-          linkedNow,
-        );
-        if (match) {
-          linkedNow.add(match.id);
-          imported = {
-            host: match,
-            config: {},
-            source: {
-              source: "proxmox",
-              sourceHostId,
-              node: guest.node,
-              vmid: guest.vmid,
-              type: guest.type,
-              linked: true,
-            },
-          };
-        }
-      }
-      const existing = imported?.host;
-      const linked = imported?.source.linked === true;
-      // A guest found through another node of the cluster keeps its source,
-      // so two nodes syncing do not keep rewriting it.
-      const keepSource =
-        !!imported && imported.source.sourceHostId !== sourceHostId;
-      const source: ProxmoxSource = {
-        source: "proxmox",
-        sourceHostId: keepSource ? imported.source.sourceHostId : sourceHostId,
-        sourceSyncId: keepSource
-          ? (imported.source.sourceSyncId ?? null)
-          : sourceSyncId,
-        clusterName,
-        node: guest.node,
-        vmid: guest.vmid,
-        type: guest.type,
-        lastSeenAt: imported?.source.lastSeenAt ?? now,
-        lastStatus: guest.status,
-        missingSince: null,
-        ...(linked ? { linked: true } : {}),
-      };
-
-      const proxmoxConfig = { ...(imported?.config ?? {}), source };
-      const existingConnectionType =
-        existing?.connectionType === "ssh" || existing?.connectionType === "rdp"
-          ? existing.connectionType
-          : null;
-      const connectionType = existingConnectionType ?? guest.connectionType;
-      const usesImportCredential =
-        connectionType === "ssh" && importAuth.authType === "credential";
-      const existingUsesImportCredential =
-        usesImportCredential &&
-        existing?.authType === "credential" &&
-        existing?.credentialId === importAuth.credentialId;
-      const port =
-        typeof existing?.port === "number"
-          ? existing.port
-          : connectionType === "rdp"
-            ? 3389
-            : 22;
-      const username =
-        usesImportCredential && (!existing || existingUsesImportCredential)
-          ? ""
-          : typeof existing?.username === "string" && existing.username
-            ? existing.username
-            : connectionType === "rdp"
-              ? ""
-              : "root";
-      const update: PluginHostUpdateInput = {
-        name: linked && existing ? existing.name : guest.name,
-        ip: guest.ip || existing?.ip || "0.0.0.0",
-        port,
-        username: linked && existing ? (existing.username ?? "") : username,
-        connectionType,
-        folder:
-          linked && existing
-            ? (existing.folder as string | null)
-            : nextGuestFolder(
-                existing?.folder as string | null | undefined,
-                guestFolder({ ...folderOptions, node: guest.node }),
-                managedFolders,
-              ),
-        tags: mergeTags(existing?.tags, guestTags(guest), [
-          "proxmox-missing",
-          // The old node's tag, when the guest migrated.
-          ...(imported && imported.source.node !== guest.node
-            ? [imported.source.node]
-            : []),
-        ]),
-        pluginSettings: { [ctx.pluginId]: { proxmoxConfig } },
-      };
-
-      if (existing) {
-        if (
-          !linked &&
-          existingUsesImportCredential &&
-          existing.overrideCredentialUsername
-        ) {
-          update.overrideCredentialUsername = false;
-        }
-        if (
-          existing.name === update.name &&
-          existing.ip === update.ip &&
-          existing.port === update.port &&
-          (existing.username ?? "") === update.username &&
-          existing.connectionType === update.connectionType &&
-          existing.folder === update.folder &&
-          isDeepStrictEqual(existing.tags, update.tags) &&
-          isDeepStrictEqual(imported?.source, source) &&
-          update.overrideCredentialUsername === undefined
-        ) {
-          result.skipped++;
-          continue;
-        }
-        await ctx.hosts.update(existing.id, update);
-        result.updated++;
-        continue;
-      }
-
-      await ctx.hosts.create({
-        ...update,
-        name: guest.name,
-        ip: update.ip!,
-        port,
-        username,
-        enableSsh: connectionType === "ssh",
-        pin: false,
-        authType: connectionType === "rdp" ? "password" : importAuth.authType,
-        credentialId: connectionType === "ssh" ? importAuth.credentialId : null,
-        overrideCredentialUsername: !!importAuth.overrideCredentialUsername,
-        jumpHosts: (parseProxmoxJumpHosts(discovery.jumpHosts) ??
-          []) as PluginHostJumpHost[],
-        forceKeyboardInteractive: false,
-        pluginSettings: {
-          ...update.pluginSettings,
-          ...guestPluginSettings(connectionType, guest.enableDocker),
-        },
-      });
-      result.created++;
-    }
-
-    if (discovery.config.markMissingGuests) {
-      for (const [key, { host, config, source }] of existingBySource) {
-        if (seen.has(key) || source.missingSince) continue;
-        await ctx.hosts.update(host.id, {
-          tags: mergeTags(host.tags, ["proxmox-missing"]),
-          pluginSettings: {
-            [ctx.pluginId]: {
-              proxmoxConfig: {
-                ...config,
-                source: { ...source, missingSince: source.missingSince || now },
-              },
-            },
-          },
-        });
-        result.markedMissing++;
-      }
-    }
+    await writeSyncedGuests(ctx, sourceHostId, discovery, result);
 
     if (!background || result.created || result.updated || result.markedMissing)
       await writeSyncStatus(sourceHostId, {
@@ -800,6 +617,289 @@ async function syncProxmoxHost(
     releaseWrites?.();
     runningSyncs.delete(lockKey);
   }
+}
+
+/** What writeSyncedGuests needs from a discovery. */
+export interface SyncedDiscovery {
+  host: { name?: unknown; [key: string]: unknown };
+  guests: ProxmoxGuest[];
+  credentialId: number | null;
+  jumpHosts: unknown[] | null;
+  config: ReturnType<typeof parseProxmoxConfig>;
+  clusterName: string | null;
+  nodes: ProxmoxNodeInfo[];
+}
+
+/**
+ * Creates, updates and marks missing the guest hosts for one discovery of a
+ * Proxmox host, as the acting user. Counts go into result as they happen.
+ */
+export async function writeSyncedGuests(
+  ctx: PluginContext,
+  sourceHostId: number,
+  discovery: SyncedDiscovery,
+  result: ProxmoxSyncResult,
+): Promise<void> {
+  const sourceHostName = String(discovery.host.name || "Proxmox");
+  const defaultCredentialId =
+    discovery.config.defaultCredentialId ?? discovery.credentialId ?? null;
+  const importAuth = resolveProxmoxImportAuth(
+    discovery.config.defaultAuthType,
+    defaultCredentialId,
+  );
+  const now = new Date().toISOString();
+
+  const owned = await ctx.hosts.listOwned();
+  const sourceSyncId =
+    owned.find((host) => host.id === sourceHostId)?.syncId ?? null;
+  const { clusterName } = discovery;
+  const configValues = await ctx.settings.listHostValues("proxmoxConfig");
+  const existingBySource = indexImportedGuests(
+    owned,
+    configValues,
+    sourceHostId,
+    sourceSyncId,
+    clusterName,
+  );
+  const linkedNow = new Set<unknown>();
+  const folderOptions = {
+    folderName: discovery.config.folderName,
+    clusterName,
+    sourceHostName,
+    groupByNode: discovery.config.groupByNode,
+  };
+  const managedFolders = [
+    guestFolder({ ...folderOptions, groupByNode: false, node: "" }),
+    sourceHostName,
+  ];
+  const nodeHosts = await nodeHostsFor(
+    ctx,
+    owned,
+    configValues,
+    sourceHostId,
+    discovery.nodes,
+  );
+  const nodeHostIds = new Set(nodeHosts.values());
+
+  const seen = new Set<string>();
+  for (const guest of discovery.guests) {
+    const key = proxmoxSourceKey({ sourceHostId, ...guest });
+    seen.add(key);
+    let imported = existingBySource.get(key);
+    if (!imported) {
+      // A host the user made before for this guest gets linked, not doubled.
+      const match = findLinkableHost(
+        owned,
+        configValues,
+        guest.ip,
+        sourceHostId,
+        linkedNow,
+      );
+      if (match) {
+        linkedNow.add(match.id);
+        imported = {
+          host: match,
+          config: {},
+          source: {
+            source: "proxmox",
+            sourceHostId,
+            node: guest.node,
+            vmid: guest.vmid,
+            type: guest.type,
+            linked: true,
+          },
+        };
+      }
+    }
+    const existing = imported?.host;
+    const linked = imported?.source.linked === true;
+    // A guest found through another node of the cluster keeps its source,
+    // so two nodes syncing do not keep rewriting it.
+    const keepSource =
+      !!imported && imported.source.sourceHostId !== sourceHostId;
+    const wantedFolder = guestFolder({ ...folderOptions, node: guest.node });
+    const nodeHostId = nodeHosts.get(guest.node) ?? null;
+    // A linked host keeps where the user put it.
+    const placement: GuestPlacement = linked
+      ? { write: {}, nestedUnder: null }
+      : guestPlacement({
+          current: existing ?? null,
+          wantedFolder,
+          managedFolders,
+          nest: discovery.config.nestUnderNode && canNest(ctx.hosts),
+          nodeHostIds,
+          // Never under a host that sits under this guest.
+          nodeHostId:
+            nodeHostId !== null &&
+            !(existing && isUnderGuest(owned, nodeHostId, existing.id))
+              ? nodeHostId
+              : null,
+          nestedUnder: imported?.source.nestedUnder ?? null,
+        });
+    const source: ProxmoxSource = {
+      source: "proxmox",
+      sourceHostId: keepSource ? imported.source.sourceHostId : sourceHostId,
+      sourceSyncId: keepSource
+        ? (imported.source.sourceSyncId ?? null)
+        : sourceSyncId,
+      clusterName,
+      node: guest.node,
+      vmid: guest.vmid,
+      type: guest.type,
+      lastSeenAt: imported?.source.lastSeenAt ?? now,
+      lastStatus: guest.status,
+      missingSince: null,
+      ...(linked ? { linked: true } : {}),
+      ...(placement.nestedUnder !== null
+        ? { nestedUnder: placement.nestedUnder }
+        : {}),
+    };
+
+    const proxmoxConfig = { ...(imported?.config ?? {}), source };
+    const existingConnectionType =
+      existing?.connectionType === "ssh" || existing?.connectionType === "rdp"
+        ? existing.connectionType
+        : null;
+    const connectionType = existingConnectionType ?? guest.connectionType;
+    const usesImportCredential =
+      connectionType === "ssh" && importAuth.authType === "credential";
+    const existingUsesImportCredential =
+      usesImportCredential &&
+      existing?.authType === "credential" &&
+      existing?.credentialId === importAuth.credentialId;
+    const port =
+      typeof existing?.port === "number"
+        ? existing.port
+        : connectionType === "rdp"
+          ? 3389
+          : 22;
+    const username =
+      usesImportCredential && (!existing || existingUsesImportCredential)
+        ? ""
+        : typeof existing?.username === "string" && existing.username
+          ? existing.username
+          : connectionType === "rdp"
+            ? ""
+            : "root";
+    const update: GuestHostInput = {
+      name: linked && existing ? existing.name : guest.name,
+      ip: guest.ip || existing?.ip || "0.0.0.0",
+      port,
+      username: linked && existing ? (existing.username ?? "") : username,
+      connectionType,
+      ...placement.write,
+      tags: mergeTags(existing?.tags, guestTags(guest), [
+        "proxmox-missing",
+        // The old node's tag, when the guest migrated.
+        ...(imported && imported.source.node !== guest.node
+          ? [imported.source.node]
+          : []),
+      ]),
+      pluginSettings: { [ctx.pluginId]: { proxmoxConfig } },
+    };
+
+    if (existing) {
+      if (
+        !linked &&
+        existingUsesImportCredential &&
+        existing.overrideCredentialUsername
+      ) {
+        update.overrideCredentialUsername = false;
+      }
+      if (
+        existing.name === update.name &&
+        existing.ip === update.ip &&
+        existing.port === update.port &&
+        (existing.username ?? "") === update.username &&
+        existing.connectionType === update.connectionType &&
+        Object.keys(placement.write).length === 0 &&
+        isDeepStrictEqual(existing.tags, update.tags) &&
+        isDeepStrictEqual(imported?.source, source) &&
+        update.overrideCredentialUsername === undefined
+      ) {
+        result.skipped++;
+        continue;
+      }
+      await writeGuestHost(ctx.hosts, existing.id, update, wantedFolder);
+      result.updated++;
+      continue;
+    }
+
+    await writeGuestHost(
+      ctx.hosts,
+      null,
+      {
+        ...update,
+        name: guest.name,
+        ip: update.ip!,
+        port,
+        username,
+        enableSsh: connectionType === "ssh",
+        pin: false,
+        authType: connectionType === "rdp" ? "password" : importAuth.authType,
+        credentialId: connectionType === "ssh" ? importAuth.credentialId : null,
+        overrideCredentialUsername: !!importAuth.overrideCredentialUsername,
+        jumpHosts: (parseProxmoxJumpHosts(discovery.jumpHosts) ??
+          []) as PluginHostJumpHost[],
+        forceKeyboardInteractive: false,
+        pluginSettings: {
+          ...update.pluginSettings,
+          ...guestPluginSettings(connectionType, guest.enableDocker),
+        },
+      },
+      wantedFolder,
+    );
+    result.created++;
+  }
+
+  if (discovery.config.markMissingGuests) {
+    for (const [key, { host, config, source }] of existingBySource) {
+      if (seen.has(key) || source.missingSince) continue;
+      await ctx.hosts.update(host.id, {
+        tags: mergeTags(host.tags, ["proxmox-missing"]),
+        pluginSettings: {
+          [ctx.pluginId]: {
+            proxmoxConfig: {
+              ...config,
+              source: { ...source, missingSince: source.missingSince || now },
+            },
+          },
+        },
+      });
+      result.markedMissing++;
+    }
+  }
+}
+
+/**
+ * The Termix host of each node the user owns. Imported guests are never a
+ * node, and a host with Proxmox turned on wins a tie.
+ */
+async function nodeHostsFor(
+  ctx: PluginContext,
+  owned: Array<{ id: number; ip: string; parentHostId: number | null }>,
+  configValues: Array<{ hostId: number; value: unknown }>,
+  sourceHostId: number,
+  nodes: ProxmoxNodeInfo[],
+): Promise<Map<string, number>> {
+  if (nodes.length === 0) return new Map();
+  const guestHostIds = new Set(
+    configValues
+      .filter((entry) => getProxmoxSource(entry.value))
+      .map((entry) => Number(entry.hostId)),
+  );
+  const proxmoxHostIds = new Set(
+    (await ctx.settings.listHostValues<boolean>("enableProxmox"))
+      .filter((entry) => entry.value === true)
+      .map((entry) => Number(entry.hostId)),
+  );
+  return findNodeHosts({
+    nodes,
+    hosts: owned,
+    sourceHostId,
+    guestHostIds,
+    proxmoxHostIds,
+  });
 }
 
 async function writeSyncStatus(
@@ -981,6 +1081,7 @@ router.get("/discover/stream", async (req, res) => {
       defaultCredentialId: discovery.defaultCredentialId,
       jumpHosts: discovery.jumpHosts,
       clusterName: discovery.clusterName,
+      nodes: discovery.nodes,
     });
   } catch (err: unknown) {
     const message = getErrorMessage(err);
@@ -1067,6 +1168,7 @@ router.post("/discover", async (req, res) => {
       defaultCredentialId: discovery.defaultCredentialId,
       jumpHosts: discovery.jumpHosts,
       clusterName: discovery.clusterName,
+      nodes: discovery.nodes,
     });
   } catch (err: unknown) {
     pluginCtx().log.error(
@@ -1089,7 +1191,9 @@ router.post("/discover", async (req, res) => {
  *       entry's proxmox host settings (the guest's source) on the new host.
  *       An entry with linkHostId links that existing host to the guest
  *       instead: it keeps its name, folder and login and gets the guest's
- *       tags and source.
+ *       tags and source. With nesting on for the Proxmox host, a new guest
+ *       goes under the host of its node when one of the given nodes is a
+ *       host of the caller.
  *     tags:
  *       - Proxmox
  *     requestBody:
@@ -1105,6 +1209,19 @@ router.post("/discover", async (req, res) => {
  *                 type: array
  *                 items:
  *                   type: object
+ *               nodes:
+ *                 type: array
+ *                 description: The cluster's nodes from the discovery, to find each guest's node host.
+ *                 items:
+ *                   type: object
+ *                   properties:
+ *                     name:
+ *                       type: string
+ *                     ip:
+ *                       type: string
+ *                       nullable: true
+ *                     local:
+ *                       type: boolean
  *     responses:
  *       200:
  *         description: How many hosts were created or linked and which failed.
@@ -1112,34 +1229,74 @@ router.post("/discover", async (req, res) => {
  *         description: No hosts given.
  */
 router.post("/import", async (req, res) => {
-  const ctx = pluginCtx();
-  const { hosts } = req.body as { hosts?: unknown };
+  const { hosts, nodes } = req.body as { hosts?: unknown; nodes?: unknown };
   if (!Array.isArray(hosts) || hosts.length === 0) {
     return res.status(400).json({ error: "No hosts to import" });
   }
+  return res.json(await importGuestHosts(pluginCtx(), hosts, readNodes(nodes)));
+});
+
+type ImportEntry = PluginHostCreateInput & { linkHostId?: unknown };
+type OwnGuestSettings = {
+  proxmoxConfig?: { source?: Record<string, unknown> };
+};
+
+/** Creates or links the hosts the import dialog sends, as the acting user. */
+export async function importGuestHosts(
+  ctx: PluginContext,
+  hosts: unknown[],
+  nodes: ProxmoxNodeInfo[],
+): Promise<{
+  success: number;
+  linked: number;
+  failed: number;
+  errors: string[];
+}> {
   const result = {
     success: 0,
     linked: 0,
     failed: 0,
     errors: [] as string[],
   };
-  const owned = (hosts as Array<{ linkHostId?: unknown }>).some(
-    (entry) => entry?.linkHostId !== undefined,
-  )
-    ? await ctx.hosts.listOwned()
-    : [];
-  for (const entry of hosts as Array<
-    PluginHostCreateInput & { linkHostId?: unknown }
-  >) {
+  const entries = hosts as ImportEntry[];
+  const owned =
+    nodes.length > 0 || entries.some((entry) => entry?.linkHostId !== undefined)
+      ? await ctx.hosts.listOwned()
+      : [];
+  const nodeHostsBySource = new Map<number, Promise<Map<string, number>>>();
+  const nodeHostsOf = (sourceHostId: number) => {
+    if (!nodeHostsBySource.has(sourceHostId)) {
+      nodeHostsBySource.set(
+        sourceHostId,
+        (async () => {
+          if (!owned.some((host) => host.id === sourceHostId)) return new Map();
+          const config = parseProxmoxConfig(
+            await ctx.settings.getHost(sourceHostId, "proxmoxConfig"),
+          );
+          if (!config.nestUnderNode) return new Map();
+          return nodeHostsFor(
+            ctx,
+            owned,
+            await ctx.settings.listHostValues("proxmoxConfig"),
+            sourceHostId,
+            nodes,
+          );
+        })(),
+      );
+    }
+    return nodeHostsBySource.get(sourceHostId)!;
+  };
+
+  for (const entry of entries) {
     try {
+      const own = (entry.pluginSettings ?? {})[ctx.pluginId] as
+        OwnGuestSettings | undefined;
+      const source = own?.proxmoxConfig?.source;
       if (entry.linkHostId !== undefined) {
         const target = owned.find(
           (host) => host.id === Number(entry.linkHostId),
         );
         if (!target) throw new Error("Host not found");
-        const own = (entry.pluginSettings ?? {})[ctx.pluginId] as
-          { proxmoxConfig?: { source?: Record<string, unknown> } } | undefined;
-        const source = own?.proxmoxConfig?.source;
         if (!source) throw new Error("Missing guest source");
         await ctx.hosts.update(target.id, {
           tags: mergeTags(
@@ -1155,17 +1312,45 @@ router.post("/import", async (req, res) => {
         result.linked++;
         continue;
       }
-      // Core refuses any field it does not take, and any host setting its
-      // plugin does not declare.
-      await ctx.hosts.create(entry);
+      const nodeHostId =
+        source && nodes.length > 0 && canNest(ctx.hosts)
+          ? ((await nodeHostsOf(Number(source.sourceHostId))).get(
+              String(source.node),
+            ) ?? null)
+          : null;
+      if (nodeHostId === null) {
+        // Core refuses any field it does not take, and any host setting its
+        // plugin does not declare.
+        await ctx.hosts.create(entry);
+      } else {
+        await writeGuestHost(
+          ctx.hosts,
+          null,
+          {
+            ...entry,
+            parentHostId: nodeHostId,
+            pluginSettings: {
+              ...entry.pluginSettings,
+              [ctx.pluginId]: {
+                ...own,
+                proxmoxConfig: {
+                  ...own?.proxmoxConfig,
+                  source: { ...source, nestedUnder: nodeHostId },
+                },
+              },
+            },
+          },
+          entry.folder,
+        );
+      }
       result.success++;
     } catch (err: unknown) {
       result.failed++;
       result.errors.push(`${String(entry?.name)}: ${getErrorMessage(err)}`);
     }
   }
-  return res.json(result);
-});
+  return result;
+}
 
 /** Called from activate(). Adds the routes to the plugin's router and starts the background auto-sync scan (a 60s interval plus
  * a one-off 30s-delayed startup run, both unref'd so they never keep the
