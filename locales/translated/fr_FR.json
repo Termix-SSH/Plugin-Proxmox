@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "Nom du cluster",
     "proxmoxGroupByNode": "Un dossier par nœud",
     "proxmoxGroupByNodeDesc": "Placer chaque invité dans un sous-dossier nommé d'après le nœud sur lequel il s'exécute. Les invités se déplacent lors de leur migration.",
+    "proxmoxNestUnderNode": "Regrouper les invités sous leur nœud",
+    "proxmoxNestUnderNodeDesc": "Placer chaque invité sous l'hôte du nœud sur lequel il s'exécute, lorsque ce nœud fait partie de vos hôtes. Les invités se déplacent lors de leur migration.",
     "proxmoxGuestLinks": "Liens vers {{name}}",
     "proxmoxGuestNewHost": "Nouvel hôte",
     "proxmoxGuestNewHostHint": "Utilise l'hôte que vous avez déjà. Cliquez pour créer un nouvel hôte à la place.",

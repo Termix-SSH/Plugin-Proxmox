@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "Nome del cluster",
     "proxmoxGroupByNode": "Cartella per nodo",
     "proxmoxGroupByNodeDesc": "Inserisci ogni macchina virtuale in una sottocartella con il nome del nodo su cui è in esecuzione. Le macchine virtuali si spostano quando vengono migrate.",
+    "proxmoxNestUnderNode": "Raggruppa gli ospiti sotto il relativo nodo",
+    "proxmoxNestUnderNodeDesc": "Posiziona ogni ospite sotto l'host del nodo su cui viene eseguito, quando tale nodo è uno dei tuoi host. Gli ospiti si spostano in caso di migrazione.",
     "proxmoxGuestLinks": "Collegamenti a {{name}}",
     "proxmoxGuestNewHost": "Nuovo host",
     "proxmoxGuestNewHostHint": "Utilizza l'host esistente. Clicca per creare un nuovo host.",

@@ -121,6 +121,8 @@
     "proxmoxFolderNamePlaceholder": "Název clusteru",
     "proxmoxGroupByNode": "Složka pro každý uzel",
     "proxmoxGroupByNodeDesc": "Umístí každý virtuální stroj do podsložky pojmenované podle uzlu, na kterém běží. Virtuální stroje se přesunou při migraci.",
+    "proxmoxNestUnderNode": "Zobrazit hosty pod jejich uzlem",
+    "proxmoxNestUnderNodeDesc": "Umístit každého hosta pod server, na kterém běží, pokud je tento uzel jedním z vašich serverů. Hosté se přesunou při migraci.",
     "proxmoxGuestLinks": "Odkazy na {{name}}",
     "proxmoxGuestNewHost": "Nový hostitel",
     "proxmoxGuestNewHostHint": "Používá hostitele, který již máte. Klikněte pro vytvoření nového hostitele.",

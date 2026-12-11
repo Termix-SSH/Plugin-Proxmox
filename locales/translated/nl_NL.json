@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Clusternaam",
     "proxmoxGroupByNode": "Map per node",
     "proxmoxGroupByNodeDesc": "Zet elke gast in een submap met de naam van de node waarop deze draait. Gasten verplaatsen zich bij migratie.",
+    "proxmoxNestUnderNode": "Gasten onder hun node nesten",
+    "proxmoxNestUnderNodeDesc": "Plaats elke gast onder de host van de node waarop deze draait, wanneer die node een van uw hosts is. Gasten verplaatsen zich wanneer ze migreren.",
     "proxmoxGuestLinks": "Koppelingen naar {{name}}",
     "proxmoxGuestNewHost": "Nieuwe host",
     "proxmoxGuestNewHostHint": "Gebruikt de host die je al hebt. Klik om in plaats daarvan een nieuwe host te maken.",

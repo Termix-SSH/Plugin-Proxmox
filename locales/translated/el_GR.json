@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Όνομα cluster",
     "proxmoxGroupByNode": "Φάκελος ανά node",
     "proxmoxGroupByNodeDesc": "Τοποθέτηση κάθε guest σε υποφάκελο με το όνομα του node που τρέχει. Τα guests μετακινούνται όταν μεταναστεύουν.",
+    "proxmoxNestUnderNode": "Εμφάνιση των guests κάτω από το αντίστοιχο node",
+    "proxmoxNestUnderNodeDesc": "Τοποθέτηση κάθε guest κάτω από τον host του node στο οποίο εκτελείται, εφόσον αυτό το node είναι ένας από τους hosts σας. Τα guests μετακινούνται όταν μεταναστεύουν.",
     "proxmoxGuestLinks": "Σύνδεσμοι προς το {{name}}",
     "proxmoxGuestNewHost": "Νέος υπολογιστής",
     "proxmoxGuestNewHostHint": "Χρησιμοποιεί τον υπάρχοντα υπολογιστή. Κάντε κλικ για να δημιουργήσετε έναν νέο.",

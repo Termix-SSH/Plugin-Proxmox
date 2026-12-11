@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "Nome do cluster",
     "proxmoxGroupByNode": "Pasta por nó",
     "proxmoxGroupByNodeDesc": "Coloca cada convidado numa subpasta com o nome do nó em que está a executar. Os convidados mudam de pasta quando migram.",
+    "proxmoxNestUnderNode": "Agrupar convidados sob o respetivo nó",
+    "proxmoxNestUnderNodeDesc": "Colocar cada convidado sob o host do nó em que está a executar, quando esse nó é um dos seus hosts. Os convidados deslocam-se quando migram.",
     "proxmoxGuestLinks": "Ligações para {{name}}",
     "proxmoxGuestNewHost": "Novo host",
     "proxmoxGuestNewHostHint": "Utiliza o host que já tens. Clica para criar um novo host.",

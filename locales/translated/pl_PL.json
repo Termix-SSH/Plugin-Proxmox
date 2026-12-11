@@ -121,6 +121,8 @@
     "proxmoxFolderNamePlaceholder": "Nazwa klastra",
     "proxmoxGroupByNode": "Folder dla każdego węzła",
     "proxmoxGroupByNodeDesc": "Umieść każdą maszynę wirtualną w podfolderze nazwanym po węźle, na którym działa. Maszyny wirtualne przenoszą się podczas migracji.",
+    "proxmoxNestUnderNode": "Umieść maszyny wirtualne pod ich węzłem",
+    "proxmoxNestUnderNodeDesc": "Umieść każdą maszynę wirtualną pod hostem węzła, na którym działa, jeśli ten węzeł jest jednym z Twoich hostów. Maszyny wirtualne przenoszą się wraz z migracją.",
     "proxmoxGuestLinks": "Linki do {{name}}",
     "proxmoxGuestNewHost": "Nowy host",
     "proxmoxGuestNewHostHint": "Używa już istniejącego hosta. Kliknij, aby utworzyć nowy host.",

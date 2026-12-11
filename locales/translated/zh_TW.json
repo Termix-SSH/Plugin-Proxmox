@@ -106,6 +106,8 @@
     "proxmoxFolderNamePlaceholder": "叢集名稱",
     "proxmoxGroupByNode": "依節點分資料夾",
     "proxmoxGroupByNodeDesc": "將每個 Guest 放入以其執行節點命名的子資料夾中。Guest 遷移時會隨之移動。",
+    "proxmoxNestUnderNode": "將虛擬機器歸類至其節點下",
+    "proxmoxNestUnderNodeDesc": "當節點本身也是您的主機時，將每個虛擬機器歸類至其運行的節點主機下。虛擬機器遷移時會隨之移動。",
     "proxmoxGuestLinks": "連結至 {{name}}",
     "proxmoxGuestNewHost": "新增主機",
     "proxmoxGuestNewHostHint": "使用您現有的主機。按一下可改為建立新主機。",

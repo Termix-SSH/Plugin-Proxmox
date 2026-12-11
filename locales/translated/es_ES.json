@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "Nombre del clúster",
     "proxmoxGroupByNode": "Carpeta por nodo",
     "proxmoxGroupByNodeDesc": "Coloca cada invitado en una subcarpeta con el nombre del nodo donde se ejecuta. Los invitados se mueven cuando migran.",
+    "proxmoxNestUnderNode": "Agrupar invitados bajo su nodo",
+    "proxmoxNestUnderNodeDesc": "Colocar cada invitado bajo el host del nodo en el que se ejecuta, cuando ese nodo sea uno de tus hosts. Los invitados se mueven cuando migran.",
     "proxmoxGuestLinks": "Enlaces a {{name}}",
     "proxmoxGuestNewHost": "Nuevo host",
     "proxmoxGuestNewHostHint": "Utiliza el host que ya tienes. Haz clic para crear un nuevo host.",

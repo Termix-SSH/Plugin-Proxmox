@@ -106,6 +106,8 @@
     "proxmoxFolderNamePlaceholder": "集群名称",
     "proxmoxGroupByNode": "按节点分文件夹",
     "proxmoxGroupByNodeDesc": "将每个虚拟机放入以其运行节点命名的子文件夹中。虚拟机迁移时会自动移动。",
+    "proxmoxNestUnderNode": "将虚拟机嵌套在节点下",
+    "proxmoxNestUnderNodeDesc": "当节点是您托管的主机之一时，将每个虚拟机放置在其运行所在的节点主机下。虚拟机迁移时，其位置也会随之移动。",
     "proxmoxGuestLinks": "链接到 {{name}}",
     "proxmoxGuestNewHost": "新建主机",
     "proxmoxGuestNewHostHint": "使用您已有的主机。点击此处改为新建主机。",

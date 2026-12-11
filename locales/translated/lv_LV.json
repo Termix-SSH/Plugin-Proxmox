@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "Klastera nosaukums",
     "proxmoxGroupByNode": "Mapne katram mezglam",
     "proxmoxGroupByNodeDesc": "Katru viesmācīņu novieto apakšmapē ar nosaukumu pēc mezgla, uz kura tā darbojas. Viesmācīņas pārvietojas, kad tās migrē.",
+    "proxmoxNestUnderNode": "Ievietot viesus zem to mezgla",
+    "proxmoxNestUnderNodeDesc": "Ievietot katru viesi zem tā mezgla saimniekdatora, uz kura tas darbojas, ja šis mezgls ir viens no jūsu saimniekdatoriem. Viesi pārvietojas, kad tie migrē.",
     "proxmoxGuestLinks": "Saites uz {{name}}",
     "proxmoxGuestNewHost": "Jauns resurss",
     "proxmoxGuestNewHostHint": "Izmanto jau esošo resursu. Noklikšķiniet, lai izveidotu jaunu resursu.",

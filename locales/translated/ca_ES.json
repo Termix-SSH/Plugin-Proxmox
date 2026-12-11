@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "Nom del clúster",
     "proxmoxGroupByNode": "Carpeta per a cada node",
     "proxmoxGroupByNodeDesc": "Col·loca cada convidat en una subcarpeta amb el nom del node on s'executa. Els convidats es mouen quan es migren.",
+    "proxmoxNestUnderNode": "Agrupar els convidats sota el seu node",
+    "proxmoxNestUnderNodeDesc": "Col·loca cada convidat sota l'amfitrió del node on s'executa, sempre que aquest node sigui un dels teus amfitrions. Els convidats es mouen quan migren.",
     "proxmoxGuestLinks": "Enllaços a {{name}}",
     "proxmoxGuestNewHost": "Nou amfitrió",
     "proxmoxGuestNewHostHint": "Utilitza l'amfitrió que ja tens. Fes clic per crear-ne un de nou.",

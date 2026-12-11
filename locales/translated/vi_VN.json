@@ -106,6 +106,8 @@
     "proxmoxFolderNamePlaceholder": "Tên cụm",
     "proxmoxGroupByNode": "Thư mục cho mỗi nút",
     "proxmoxGroupByNodeDesc": "Đặt mỗi máy khách vào một thư mục con mang tên của nút mà nó đang chạy. Máy khách sẽ di chuyển khi chúng được di chuyển (migrate).",
+    "proxmoxNestUnderNode": "Nhóm máy khách dưới nút của chúng",
+    "proxmoxNestUnderNodeDesc": "Đặt mỗi máy khách dưới máy chủ của nút mà nó đang chạy, khi nút đó là một trong các máy chủ của bạn. Máy khách sẽ di chuyển khi chúng được di chuyển (migrate).",
     "proxmoxGuestLinks": "Liên kết đến {{name}}",
     "proxmoxGuestNewHost": "Máy chủ mới",
     "proxmoxGuestNewHostHint": "Sử dụng máy chủ bạn đã có. Nhấp để tạo máy chủ mới thay thế.",

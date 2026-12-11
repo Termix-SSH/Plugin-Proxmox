@@ -121,6 +121,8 @@
     "proxmoxFolderNamePlaceholder": "Klasterio pavadinimas",
     "proxmoxGroupByNode": "Aplankas kiekvienam mazgui",
     "proxmoxGroupByNodeDesc": "Kiekvieną svečią dėti į poaplankį, pavadintą pagal mazgą, kuriame jis veikia. Svečiai persikelia kartu su migracija.",
+    "proxmoxNestUnderNode": "Sutraukti svečius po jų mazgu",
+    "proxmoxNestUnderNodeDesc": "Kai mazgas, kuriame veikia svečias, yra vienas iš jūsų hostų, priskirkite kiekvieną svečią po to mazgo hostu. Svečiai persikelia kartu su migracija.",
     "proxmoxGuestLinks": "Nuorodos į {{name}}",
     "proxmoxGuestNewHost": "Naujas serveris",
     "proxmoxGuestNewHostHint": "Naudamas jau turimą serverį. Spustelėkite, jei norite sukurti naują serverį.",

@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "Име кластера",
     "proxmoxGroupByNode": "Фасцикла по чвору",
     "proxmoxGroupByNodeDesc": "Сваки гост се ставља у подфасциклу названу по чвору на коме ради. Гости се крећу када се мигрирају.",
+    "proxmoxNestUnderNode": "Угнезди госте под њиховим чвором",
+    "proxmoxNestUnderNodeDesc": "Смести сваког госта под домаћина чвора на коме се извршава, када је тај чвор један од твојих домаћина. Гости се крећу када се мигрирају.",
     "proxmoxGuestLinks": "Везе ка {{name}}",
     "proxmoxGuestNewHost": "Нови хост",
     "proxmoxGuestNewHostHint": "Користи хоста који већ имате. Кликните да бисте направили нови хост.",

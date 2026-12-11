@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Klusterin nimi",
     "proxmoxGroupByNode": "Kansio per solmu",
     "proxmoxGroupByNodeDesc": "Sijoita jokainen vieras alikansioon, jonka nimi on solmu, jolla se toimii. Vieraiden sijainti muuttuu, kun ne migraatioituvat.",
+    "proxmoxNestUnderNode": "Nest guests under their node",
+    "proxmoxNestUnderNodeDesc": "Put each guest under the host of the node it runs on, when that node is one of your hosts. Guests move when they migrate.",
     "proxmoxGuestLinks": "Linkit kohteeseen {{name}}",
     "proxmoxGuestNewHost": "Uusi isäntä",
     "proxmoxGuestNewHostHint": "Käyttää jo olemassa olevaa isäntää. Luo uusi isäntä napsauttamalla tästä.",

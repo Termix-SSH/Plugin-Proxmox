@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "Numele clusterului",
     "proxmoxGroupByNode": "Dosar pentru fiecare nod",
     "proxmoxGroupByNodeDesc": "Plasează fiecare mașină virtuală într-un subdosar numit după nodul pe care rulează. Mașinile virtuale se mută automat când migrează.",
+    "proxmoxNestUnderNode": "Afișează mașinile virtuale sub nodul lor",
+    "proxmoxNestUnderNodeDesc": "Plasează fiecare mașină virtuală sub gazda nodului pe care rulează, dacă acel nod este una dintre gazdele tale. Mașinile virtuale se mută automat când migrează.",
     "proxmoxGuestLinks": "Legături către {{name}}",
     "proxmoxGuestNewHost": "Gazdă nouă",
     "proxmoxGuestNewHostHint": "Folosește gazda pe care o ai deja. Apasă pentru a crea o gazdă nouă.",

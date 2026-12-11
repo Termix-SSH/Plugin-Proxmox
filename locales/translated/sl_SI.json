@@ -121,6 +121,8 @@
     "proxmoxFolderNamePlaceholder": "Ime klasterja",
     "proxmoxGroupByNode": "Mapa na vozlišče",
     "proxmoxGroupByNodeDesc": "Vsakega gosta dajte v podmapo, poimenovano po vozlišču, na katerem teče. Gosti se premaknejo ob migraciji.",
+    "proxmoxNestUnderNode": "Vstavi goste pod njihov vozlišče",
+    "proxmoxNestUnderNodeDesc": "Vsakega gosta postavi pod gostitelja vozlišča, na katerem se izvaja, če je to vozlišče eden vaših gostiteljev. Gosti se premaknejo ob migraciji.",
     "proxmoxGuestLinks": "Povezave do {{name}}",
     "proxmoxGuestNewHost": "Nov gostitelj",
     "proxmoxGuestNewHostHint": "Uporablja gostitelja, ki ga že imate. Kliknite, če želite namesto tega ustvariti novega gostitelja.",

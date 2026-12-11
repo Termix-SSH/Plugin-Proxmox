@@ -131,6 +131,8 @@
     "proxmoxFolderNamePlaceholder": "اسم العنقود",
     "proxmoxGroupByNode": "مجلد لكل عقدة",
     "proxmoxGroupByNodeDesc": "ضع كل ضيف في مجلد فرعي يحمل اسم العقدة التي يعمل عليها. تتحرك الضيوف عند هجرتها.",
+    "proxmoxNestUnderNode": "تضمين الضيوف تحت عقدهم",
+    "proxmoxNestUnderNodeDesc": "ضع كل ضيف تحت مضيف العقدة التي يعمل عليها، عندما تكون تلك العقدة واحدة من مضيفيك. تنتقل الضيوف عند هجرتها.",
     "proxmoxGuestLinks": "روابط إلى {{name}}",
     "proxmoxGuestNewHost": "مضيف جديد",
     "proxmoxGuestNewHostHint": "يستخدم المضيف الموجود لديك بالفعل. انقر لإنشاء مضيف جديد بدلاً من ذلك.",

@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Klaszter neve",
     "proxmoxGroupByNode": "Mappa csománonként",
     "proxmoxGroupByNodeDesc": "Minden vendégrendszert tegyél egy alcsoportba, amely a futtatási csomópont nevét viseli. A vendégrendszerek akkor is mozognak, amikor migrálnak.",
+    "proxmoxNestUnderNode": "Vendégek csoportosítása a csomópontjuk alá",
+    "proxmoxNestUnderNodeDesc": "Ha a vendég virtuális gép futtatásáért felelős csomópont szerepel a gazdagépeid között, a vendéget a csomópont gazdagépe alá helyezzük. A vendégek automatikusan áthelyeződnek migráció esetén.",
     "proxmoxGuestLinks": "Hivatkozások a(z) {{name}} elemhez",
     "proxmoxGuestNewHost": "Új gazdagép",
     "proxmoxGuestNewHostHint": "A már meglévő gazdagépet használja. Kattintson ide, ha új gazdagépet szeretne létrehozni.",

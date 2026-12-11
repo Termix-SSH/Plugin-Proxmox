@@ -106,6 +106,8 @@
     "proxmoxFolderNamePlaceholder": "Nama kluster",
     "proxmoxGroupByNode": "Folder per node",
     "proxmoxGroupByNodeDesc": "Letakkan setiap tamu dalam subfolder yang dinamai sesuai node tempatnya berjalan. Tamu akan berpindah saat bermigrasi.",
+    "proxmoxNestUnderNode": "Tempatkan tamu di bawah nodenya",
+    "proxmoxNestUnderNodeDesc": "Letakkan setiap tamu di bawah host dari node tempatnya berjalan, jika node tersebut adalah salah satu host Anda. Tamu akan berpindah saat bermigrasi.",
     "proxmoxGuestLinks": "Tautan ke {{name}}",
     "proxmoxGuestNewHost": "Host baru",
     "proxmoxGuestNewHostHint": "Menggunakan host yang sudah Anda miliki. Klik untuk membuat host baru.",

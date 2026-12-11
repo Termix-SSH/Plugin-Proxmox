@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Clustername",
     "proxmoxGroupByNode": "Ordner pro Knoten",
     "proxmoxGroupByNodeDesc": "Jeder Gast wird in einen Unterordner mit dem Namen des Knotens, auf dem er läuft, verschoben. Gäste werden bei Migrationen verschoben.",
+    "proxmoxNestUnderNode": "Gäste unter ihrem Knoten einordnen",
+    "proxmoxNestUnderNodeDesc": "Ordnen Sie jeden Gast dem Host des Knotens zu, auf dem er ausgeführt wird, sofern dieser Knoten einer Ihrer Hosts ist. Gäste werden bei Migrationen verschoben.",
     "proxmoxGuestLinks": "Links zu {{name}}",
     "proxmoxGuestNewHost": "Neuer Host",
     "proxmoxGuestNewHostHint": "Verwendet den bereits vorhandenen Host. Klicken Sie hier, um stattdessen einen neuen Host zu erstellen.",

@@ -116,6 +116,8 @@
     "proxmoxFolderNamePlaceholder": "שם קלאסטר",
     "proxmoxGroupByNode": "תיקייה לכל צומת",
     "proxmoxGroupByNodeDesc": "הכנס כל אורח לתיקייה משנה לפי שם הצומת שבו הוא רץ. אורחים יעברו תיקייה כשהם ייגרו.",
+    "proxmoxNestUnderNode": "הצג אורחים מתחת לצומת שלהם",
+    "proxmoxNestUnderNodeDesc": "הצג כל אורח מתחת למארח של הצומת שבו הוא פועל, כאשר צומת זו היא אחת מהמארחים שלך. אורחים יעברו מקום בעת הגירה.",
     "proxmoxGuestLinks": "קישורים ל-{{name}}",
     "proxmoxGuestNewHost": "מארח חדש",
     "proxmoxGuestNewHostHint": "משתמש במארח שכבר יש לך. לחץ כדי ליצור מארח חדש במקום.",

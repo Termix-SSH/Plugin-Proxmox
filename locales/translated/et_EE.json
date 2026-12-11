@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Klatri nimi",
     "proxmoxGroupByNode": "Kaust iga sõlme kohta",
     "proxmoxGroupByNodeDesc": "Paiguta iga külaline alamkausta, mille nimi vastab sõlmel, kus see töötab. Külalised liiguvad koos migratsiooniga.",
+    "proxmoxNestUnderNode": "Näita külalisi nende sõlme all",
+    "proxmoxNestUnderNodeDesc": "Kui sõlm, millel külas käib, on üks sinu hostidest, paiguta iga külas selle sõlme hosti alla. Külalised liiguvad koos migratsiooniga.",
     "proxmoxGuestLinks": "Lingid asjale {{name}}",
     "proxmoxGuestNewHost": "Uus peremeesmasin",
     "proxmoxGuestNewHostHint": "Kasutab juba olemasolevat peremeesmasinat. Klõpsake, et luua uus peremeesmasin.",

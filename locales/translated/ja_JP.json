@@ -106,6 +106,8 @@
     "proxmoxFolderNamePlaceholder": "クラスター名",
     "proxmoxGroupByNode": "ノードごとにフォルダ分け",
     "proxmoxGroupByNodeDesc": "各ゲストを、稼働中のノード名にちなんで名付けられたサブフォルダに配置します。ゲストがマイグレーションすると、フォルダも移動します。",
+    "proxmoxNestUnderNode": "ゲストをノードの下にネストする",
+    "proxmoxNestUnderNodeDesc": "ノードがホストのリストに含まれている場合、各ゲストを実行中のノードのホストの下に配置します。ゲストはマイグレーション時に移動します。",
     "proxmoxGuestLinks": "{{name}} へのリンク",
     "proxmoxGuestNewHost": "新しいホスト",
     "proxmoxGuestNewHostHint": "既存のホストを使用します。新しいホストを作成するにはクリックしてください。",

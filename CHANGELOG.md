@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+### Added
+
+- Nest guests under their node: import and Auto sync put each guest under the host of the node it runs on and move it when it migrates
+
 ## 1.4.1
 
 ### Added

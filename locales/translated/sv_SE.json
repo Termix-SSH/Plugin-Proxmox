@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Klusternamn",
     "proxmoxGroupByNode": "En mapp per nod",
     "proxmoxGroupByNodeDesc": "Placera varje gäst i en undermapp med samma namn som noden den körs på. Gäster flyttas när de migrerar.",
+    "proxmoxNestUnderNode": "Placera gäster under sin nod",
+    "proxmoxNestUnderNodeDesc": "Placera varje gäst under värdmaskinen för den nod den körs på, om den noden finns bland dina värdar. Gäster flyttas automatiskt vid migration.",
     "proxmoxGuestLinks": "Länkar till {{name}}",
     "proxmoxGuestNewHost": "Ny värd",
     "proxmoxGuestNewHostHint": "Använder den värd du redan har. Klicka för att skapa en ny värd istället.",

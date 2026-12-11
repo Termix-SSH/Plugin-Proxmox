@@ -121,6 +121,8 @@
     "proxmoxFolderNamePlaceholder": "Názov klastra",
     "proxmoxGroupByNode": "Priečinok pre každý uzol",
     "proxmoxGroupByNodeDesc": "Umiestni každého hostiteľa do podpriečinka pomenovaného podľa uzla, na ktorom beží. Hostia sa presunú pri migrácii.",
+    "proxmoxNestUnderNode": "Zoradiť hosty pod ich uzol",
+    "proxmoxNestUnderNodeDesc": "Umiestniť každý host pod hostiteľa uzla, na ktorom beží, ak je tento uzol jedným z vašich hostiteľov. Hosty sa presunú pri migrácii.",
     "proxmoxGuestLinks": "Odkazy na {{name}}",
     "proxmoxGuestNewHost": "Nový hostiteľ",
     "proxmoxGuestNewHostHint": "Používa už existujúci hostiteľ. Kliknutím vytvoríte nový hostiteľ.",

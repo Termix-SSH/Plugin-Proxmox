@@ -106,6 +106,8 @@
     "proxmoxFolderNamePlaceholder": "클러스터 이름",
     "proxmoxGroupByNode": "노드별 폴더",
     "proxmoxGroupByNodeDesc": "각 게스트를 실행 중인 노드 이름으로 된 하위 폴더에 배치합니다. 게스트가 마이그레이션되면 폴더도 함께 이동합니다.",
+    "proxmoxNestUnderNode": "게스트를 노드 아래에 중첩 표시",
+    "proxmoxNestUnderNodeDesc": "노드가 사용자의 호스트 목록에 있을 경우, 각 게스트를 해당 노드가 실행되는 호스트 아래에 배치합니다. 게스트가 마이그레이션되면 위치도 함께 이동합니다.",
     "proxmoxGuestLinks": "{{name}} 링크",
     "proxmoxGuestNewHost": "새 호스트",
     "proxmoxGuestNewHostHint": "기존 호스트를 사용합니다. 새 호스트를 만들려면 클릭하세요.",

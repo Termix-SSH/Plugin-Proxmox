@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Klustername",
     "proxmoxGroupByNode": "Vouergids per node",
     "proxmoxGroupByNodeDesc": "Plaas elke gas in 'n subgids wat vernoem is na die node waarop dit loop. Gaste beweeg wanneer hulle migreer.",
+    "proxmoxNestUnderNode": "Nest gaste onder hul node",
+    "proxmoxNestUnderNodeDesc": "Plaas elke gas onder die gasheer van die node waarop dit loop, wanneer daardie node een van jou gasheer is. Gaste beweeg wanneer hulle migreer.",
     "proxmoxGuestLinks": "Skakels na {{name}}",
     "proxmoxGuestNewHost": "Nuwe gasheer",
     "proxmoxGuestNewHostHint": "Gebruik die gasheer wat jy reeds het. Klik om eerder 'n nuwe gasheer te skep.",

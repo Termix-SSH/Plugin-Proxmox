@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Küme adı",
     "proxmoxGroupByNode": "Düğüm başına klasör",
     "proxmoxGroupByNodeDesc": "Her misafiri, çalıştığı düğümün adıyla adlandırılmış bir alt klasöre yerleştir. Misafirler göç ettiğinde klasörler de değişir.",
+    "proxmoxNestUnderNode": "Misafirleri düğümünün altında grupla",
+    "proxmoxNestUnderNodeDesc": "Bir düğüm sizin ana bilgisayarlarınızdan biriyse, her misafiri çalıştığı düğümün ana bilgisayarının altına yerleştirin. Misafirler göç ettiğinde konumları değişir.",
     "proxmoxGuestLinks": "Bağlantılar {{name}}",
     "proxmoxGuestNewHost": "Yeni ana bilgisayar",
     "proxmoxGuestNewHostHint": "Zaten sahip olduğunuz ana bilgisayarı kullanır. Bunun yerine yeni bir ana bilgisayar oluşturmak için tıklayın.",

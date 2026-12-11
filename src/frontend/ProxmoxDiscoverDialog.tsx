@@ -17,7 +17,7 @@ import {
   listHosts,
 } from "./proxmox-api";
 import type { PluginHostRecord } from "@termix-ssh/plugin-sdk/frontend";
-import type { ProxmoxGuest } from "./types";
+import type { ProxmoxGuest, ProxmoxNodeInfo } from "./types";
 import { resolveProxmoxImportAuth } from "./proxmox-import-auth";
 import { guestKey, importedGuestKeys, linkableHosts } from "./imported-guests";
 import { proxmoxErrorText } from "./error-codes";
@@ -66,6 +66,7 @@ export function ProxmoxDiscoverDialog({
     unknown[] | null
   >(null);
   const [clusterName, setClusterName] = useState<string | null>(null);
+  const [nodes, setNodes] = useState<ProxmoxNodeInfo[]>([]);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   // Guests the user wants as a new host although an existing one matches.
   const [unlinked, setUnlinked] = useState<Set<number>>(new Set());
@@ -110,6 +111,7 @@ export function ProxmoxDiscoverDialog({
     setDiscoveredCredentialId(null);
     setDiscoveredJumpHosts(null);
     setClusterName(null);
+    setNodes([]);
     setSelected(new Set());
     setUnlinked(new Set());
     streamCloseRef.current?.();
@@ -137,6 +139,7 @@ export function ProxmoxDiscoverDialog({
         setDiscoveredCredentialId(result.credentialId ?? null);
         setDiscoveredJumpHosts(result.jumpHosts ?? null);
         setClusterName(result.clusterName ?? null);
+        setNodes(result.nodes ?? []);
         const imported = importedGuestKeys(
           hosts,
           hostId,
@@ -234,7 +237,7 @@ export function ProxmoxDiscoverDialog({
       }));
 
       const result = toImport.length
-        ? await importProxmoxHosts(toImport)
+        ? await importProxmoxHosts(toImport, nodes)
         : { success: 0, failed: 0, errors: [] };
 
       if (toImport.length) {

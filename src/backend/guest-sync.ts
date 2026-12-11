@@ -19,6 +19,8 @@ export type ProxmoxSource = {
    * keeps that host's name, folder and login and only follows the address.
    */
   linked?: boolean;
+  /** The node host sync nested the guest under, so it can move it again. */
+  nestedUnder?: number;
 };
 
 export function parseJsonObject(value: unknown): Record<string, unknown> {
@@ -196,9 +198,16 @@ export function nextGuestFolder(
   wanted: string,
   managedNames: string[],
 ): string {
-  if (!current) return wanted;
-  const managed = managedNames.some(
-    (name) => current === name || current.startsWith(`${name} / `),
+  return isSyncFolder(current, managedNames) ? wanted : current!;
+}
+
+/** No folder, or one sync made: the managed folder or a node folder of it. */
+export function isSyncFolder(
+  folder: string | null | undefined,
+  managedNames: string[],
+): boolean {
+  if (!folder) return true;
+  return managedNames.some(
+    (name) => folder === name || folder.startsWith(`${name} / `),
   );
-  return managed ? wanted : current;
 }

@@ -111,6 +111,8 @@
     "proxmoxFolderNamePlaceholder": "Klusterets navn",
     "proxmoxGroupByNode": "Mappe per node",
     "proxmoxGroupByNodeDesc": "Plasser hver gjest i en undermappe oppkalt etter noden den kjører på. Gjestene flyttes automatisk ved migrering.",
+    "proxmoxNestUnderNode": "Vis gjester under sin node",
+    "proxmoxNestUnderNodeDesc": "Plasser hver gjest under verten for noden den kjører på, når den noden er en av dine verter. Gjestene flyttes automatisk ved migrering.",
     "proxmoxGuestLinks": "Lenker til {{name}}",
     "proxmoxGuestNewHost": "Ny vert",
     "proxmoxGuestNewHostHint": "Bruker verten du allerede har. Klikk for å lage en ny vert i stedet.",
